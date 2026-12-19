@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.15 — Briefing fix and KOBSTATION radio
+- Boss stage briefing now says ORBITAL satellites are the only way to damage the Commander; direct contact is defensive only.
+- Radio panel renamed KOBSTATION. Each play starts a fresh live connection, now playing reads the station's static feed first with the live API as fallback (every 15 seconds), shows live sessions with the DJ's name, and shows what is up next.
+- Tested in headless Chrome (desktop 1366x800 and phone 390x844 with touch): page loads without script errors, Survival starts and runs with keyboard and touch-drag, no sideways scrolling, boss briefing text correct, radio panel shows now playing from a mocked feed. Not tested: the real audio stream, real phones, or balance.
+
 ## 1.20.14 — Boss response iteration
 - Post-hit boss reaction work: flash, recoil, shockwave / impact particles, delayed counter-volley, evasive movement, and phase escalation were added or refined across the recent iterations.
 - ORBITAL tracking remains attached to the player Core and adjusts its orbit toward the boss.
