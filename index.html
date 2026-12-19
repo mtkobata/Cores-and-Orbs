@@ -165,7 +165,7 @@ body.mode-selecting .runhud,body.mode-selecting .questhud{display:none!important
       <section class="sidecard"><div class="sidehead">PLAYER PROFILE</div><div class="profiletop"><div class="profilelevel"><small>LEVEL</small><strong id="profileLevel">01</strong></div><div class="profilexp"><div class="profilexptext"><span id="profileXp">0 TOTAL XP</span><span id="profileNext">100 XP TO LEVEL 2</span></div><div class="profilebar"><i id="profileXpBar"></i></div></div></div><div class="profilemetrics"><div><strong id="profileRuns">0</strong><small>RUNS</small></div><div><strong id="profileAchievements">0/7</strong><small>ACHIEVEMENTS</small></div><div><strong id="profilePickups">0</strong><small>PICKUPS</small></div></div><div class="hint" id="campaignProgressText" style="margin:9px 0 2px">CAMPAIGN: STAGE 01 UNLOCKED</div><div class="profilebadges" id="profileBadges"><span class="hint">No quest badges yet.</span></div><div class="sidequest" id="sideQuestCard"><div class="sidequesttop"><b>⚡ SIDE QUEST</b><span id="questReward">+350 SCORE · +75 XP</span></div><strong id="questName">LOADING QUEST</strong><p id="questDesc">A bonus objective for this run.</p><div class="questbar"><i id="questBar"></i></div><div class="queststatus"><span id="questProgress">0 / 1</span><span id="questState">READY NEXT RUN</span></div></div><button class="secondary" id="exportSave" style="width:100%;margin-top:12px">EXPORT PLAYER DATA ↓</button><div class="hint" id="saveHint" style="margin-top:7px">Progress saved on this device.</div></section>
       <section class="sidecard"><div class="sidehead">RECENT RUNS // LOCAL RECORD</div><div id="runHistory" class="run-history"><div class="hint">Your last runs will appear here.</div></div></section>
       <section class="sidecard"><div class="sidehead">ACTIVE CORE</div><div class="corepreview"><div class="coreorb" id="coreOrb" style="--core:#d8ff35"></div><div class="coreinfo"><b id="coreName">GENESIS</b><small id="coreMode">RANDOM ASSIGNMENT</small></div></div><div class="progress"><i id="unlockBar"></i></div><div class="hint" id="unlockText">Reach a best score of 5,000 to unlock core selection.</div><button class="secondary" id="collectionBtn" style="width:100%;margin-top:12px" disabled>CORE COLLECTION · LOCKED</button></section>
-      <section class="sidecard"><div class="sidehead">KOBS RADIO</div><div class="radio"><div class="radioicon">♫</div><div class="radiotext"><b id="trackName">YOUR TRACK HERE</b><small>KOBS+ // ORIGINAL SOUNDTRACK</small></div><button id="radioBtn" title="Play or pause music">▶</button></div><div class="trackbar"><i id="trackProgress"></i></div><div class="volumecontrols"><button id="muteBtn" class="mutebtn" type="button" aria-label="Mute radio" title="Mute or unmute">🔊</button><input id="volumeSlider" class="volumeslider" type="range" min="0" max="100" value="70" aria-label="Radio volume"><span id="volumeValue" class="volumevalue">70%</span></div><div class="hint" id="radioHint" style="margin-top:9px">KOBSTATION LIVE // READY TO CONNECT</div><button class="secondary" id="openStation" style="width:100%;margin-top:10px">VISIT KOBSTATION ↗</button><audio id="stationAudio" preload="none" src="https://stream.kobs.uk/listen/kobstation/radio.mp3"></audio></section>
+      <section class="sidecard"><div class="sidehead">KOBSTATION</div><div class="radio"><div class="radioicon">♫</div><div class="radiotext"><b id="trackName">KOBSTATION LIVE</b><small id="trackSub">INDEPENDENT RADIO // KOBS+</small></div><button id="radioBtn" title="Play or pause music">▶</button></div><div class="trackbar"><i id="trackProgress"></i></div><div class="volumecontrols"><button id="muteBtn" class="mutebtn" type="button" aria-label="Mute radio" title="Mute or unmute">🔊</button><input id="volumeSlider" class="volumeslider" type="range" min="0" max="100" value="70" aria-label="Radio volume"><span id="volumeValue" class="volumevalue">70%</span></div><div class="hint" id="radioHint" style="margin-top:9px">KOBSTATION LIVE // READY TO CONNECT</div><button class="secondary" id="openStation" style="width:100%;margin-top:10px">VISIT KOBSTATION ↗</button><audio id="stationAudio" preload="none" src="https://stream.kobs.uk/listen/kobstation/radio.mp3"></audio></section>
     </aside>
   </main>
   <div class="footer"><span>Cores&amp;Orbs — PLAY. COMPETE. REPEAT.</span><span>AN INDEPENDENT KOBS+ PROJECT</span></div>
@@ -483,7 +483,7 @@ function showCampaignStages(){gameMode='levels';adminTestMode=false;$('adminStag
 function selectCampaignStage(n,admin=false){if(!Number.isInteger(n)||n<1||n>50||(!admin&&n>campaignLevel))return;adminTestMode=!!admin;campaignLevel=n;if(!adminTestMode)safeSet('ka_campaign_level',String(campaignLevel));$('campaignStageList').classList.add('hidden');$('adminStageTools').classList.remove('active');$('changeModeBtn').textContent='CHANGE GAME MODE';hideModePicker();showStageIntro();if(adminTestMode){$('modalText').textContent='ADMIN TEST MODE // Progress, campaign unlocks, stage records and XP are protected. '+$('modalText').textContent;}}
 function hideModePicker(){document.body.classList.remove('mode-selecting');$('modePicker').classList.add('hidden');$('startBtn').style.display='';}
 function beginMode(mode){adminTestMode=false;gameMode=mode;hideModePicker();campaignLevel=Math.max(1,Number(safeGet('ka_campaign_level')||1)||1);stageElapsed=0;start()}
-function showStageIntro(){const bossStage=isBossStage(campaignLevel);const duration=stageDuration(campaignLevel);state='stageintro';$('modalTitle').innerHTML=bossStage?`STAGE ${String(campaignLevel).padStart(2,'0')} <span style="color:var(--lime)">BOSS</span>`:`STAGE ${String(campaignLevel).padStart(2,'0')} <span style="color:var(--lime)">READY</span>`;$('modalText').textContent=bossStage?'PHANTOM COMMANDER // Dodge its attack patterns and choose your moment to strike. Collide with the Commander to deal damage and trigger a shockwave that repels nearby projectiles. Twelve impacts required. The Commander is shielded between attack volleys; strike only when its core opens.':`SURVIVE FOR ${Math.floor(duration/60)}:${String(duration%60).padStart(2,'0')} // Difficulty ${Math.min(10,Math.ceil(campaignLevel/2))}/10. Stay alive, collect energy and prepare for the next challenge.`;$('startBtn').textContent=bossStage?'ENTER BOSS ARENA':'START';$('changeModeBtn').style.display='block';$('overlay').classList.remove('hidden');$('status').textContent=`STAGE ${String(campaignLevel).padStart(2,'0')} // BRIEFING`;syncModeHud()}
+function showStageIntro(){const bossStage=isBossStage(campaignLevel);const duration=stageDuration(campaignLevel);state='stageintro';$('modalTitle').innerHTML=bossStage?`STAGE ${String(campaignLevel).padStart(2,'0')} <span style="color:var(--lime)">BOSS</span>`:`STAGE ${String(campaignLevel).padStart(2,'0')} <span style="color:var(--lime)">READY</span>`;$('modalText').textContent=bossStage?'PHANTOM COMMANDER // Dodge its attack patterns and choose your moment to strike. Collect ORBITAL to capture up to two incoming shots. Keep moving to position the orbiting satellites; they can damage the Commander only while its core is exposed. Direct contact is defensive only. Twelve impacts required. The Commander is shielded between attack volleys; strike only when its core opens.':`SURVIVE FOR ${Math.floor(duration/60)}:${String(duration%60).padStart(2,'0')} // Difficulty ${Math.min(10,Math.ceil(campaignLevel/2))}/10. Stay alive, collect energy and prepare for the next challenge.`;$('startBtn').textContent=bossStage?'ENTER BOSS ARENA':'START';$('changeModeBtn').style.display='block';$('overlay').classList.remove('hidden');$('status').textContent=`STAGE ${String(campaignLevel).padStart(2,'0')} // BRIEFING`;syncModeHud()}
 function startBoss(){
  bossActive=true;bossRewarded=false;bossProjectiles=[];obstacles=[];pickups=[];spawn=0;pickSpawn=2.6;bossNotice=0;bossOrbitSpawn=10;
  // Guaranteed opening ORBITAL pickup, placed within a reachable path from the player's starting position.
@@ -1381,6 +1381,7 @@ $('openStation').onclick=()=>window.open('https://kobstation.kobs.uk/','_blank',
 $('radioBtn').onclick=async()=>{
  if(audio.paused){
   $('radioHint').textContent='CONNECTING TO KOBSTATION LIVE…';
+  audio.src='https://stream.kobs.uk/listen/kobstation/radio.mp3?_='+Date.now();
   try{await audio.play();$('radioBtn').textContent='Ⅱ';$('radioHint').textContent='LIVE // KOBSTATION';}
   catch(err){$('radioHint').textContent='STREAM COULD NOT START — TRY AGAIN';$('radioBtn').textContent='▶';}
  }else{audio.pause();$('radioBtn').textContent='▶';$('radioHint').textContent='RADIO PAUSED';}
@@ -1388,23 +1389,35 @@ $('radioBtn').onclick=async()=>{
 audio.addEventListener('playing',()=>{$('radioBtn').textContent='Ⅱ';$('radioHint').textContent='LIVE // KOBSTATION'});
 audio.addEventListener('pause',()=>{$('radioBtn').textContent='▶'});
 audio.addEventListener('error',()=>{$('radioHint').textContent='STREAM UNAVAILABLE — CHECK STATION STATUS';$('radioBtn').textContent='▶'});
+let npUseApi=false,npFails=0;
 async function refreshNowPlaying(){
+ const base='https://stream.kobs.uk/api/';
  try{
-  const response=await fetch('https://stream.kobs.uk/api/nowplaying/kobstation',{cache:'no-store'});
-  if(!response.ok)throw new Error('Now-playing API unavailable');
+  const response=await fetch(npUseApi?base+'nowplaying/kobstation':base+'nowplaying_static/kobstation.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Now-playing unavailable');
   const data=await response.json();
+  npFails=0;
   const song=data.now_playing?.song;
-  if(song){
-   const title=song.title||'KOBSTATION LIVE';
-   const artist=song.artist||'KOBS RADIO';
-   $('trackName').textContent=(title+' — '+artist).slice(0,42);
-  }else $('trackName').textContent='KOBSTATION LIVE';
- }catch(err){$('trackName').textContent='KOBSTATION LIVE';}
+  const live=data.live&&data.live.is_live;
+  const next=data.playing_next?.song;
+  if(live){
+   $('trackName').textContent=('LIVE'+(data.live.streamer_name?' — '+data.live.streamer_name:'')).slice(0,42).toUpperCase();
+   $('trackSub').textContent='LIVE SESSION // KOBSTATION';
+  }else if(song&&(song.title||song.text)){
+   const title=song.title||song.text;
+   const artist=song.artist||'';
+   $('trackName').textContent=(artist?title+' — '+artist:title).slice(0,42);
+   $('trackSub').textContent=next&&next.title?('UP NEXT: '+(next.artist?next.artist+' — ':'')+next.title).slice(0,48).toUpperCase():'INDEPENDENT RADIO // KOBS+';
+  }else{$('trackName').textContent='KOBSTATION LIVE';$('trackSub').textContent='INDEPENDENT RADIO // KOBS+';}
+ }catch(err){
+  if(++npFails>=2)npUseApi=!npUseApi;
+  if(npFails>=4){$('trackName').textContent='KOBSTATION LIVE';$('trackSub').textContent='INDEPENDENT RADIO // KOBS+';}
+ }
 }
 audio.addEventListener('timeupdate',()=>{$('trackProgress').style.width='100%'});
 audio.addEventListener('playing',refreshNowPlaying);
 refreshNowPlaying();
-setInterval(refreshNowPlaying,30000);
+setInterval(refreshNowPlaying,15000);
 safeSet('ka_save_version','1');sync();reset();render(0);
 })();
 </script>
