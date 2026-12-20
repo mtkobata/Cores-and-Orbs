@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.20.16 — Mobile touch and view
+- Touch steering: faster response on touch only (keyboard feel unchanged), and the Core eases in near the finger instead of jittering. Top speed is the same.
+- Canvas resolution is capped at 1.5x on touch devices (was up to 2.5x, about 2.8x more pixels per frame) to cut lag, plus the low-latency canvas hint where the browser supports it.
+- Fixed the game window being wider than the screen in portrait on phones (427px on a 390px screen), so the edge of the arena was cut off. The window now fits and uses the full screen width.
+- New full-screen view button in the top right of the game window (hides the page around it, asks the browser for real full screen and landscape where allowed, Esc or the button to leave). Portrait shows a hint to turn the phone sideways.
+- Disabled text selection and the long-press callout on the game window.
+- Tested in headless Chrome at 390x844, 844x390 and 360x640 with touch: window fits, full-screen view works, drag steering runs without errors. Not measured: real frame rate or touch latency on a real phone.
+
 ## 1.20.15 — Briefing fix and KOBSTATION radio
 - Boss stage briefing now says ORBITAL satellites are the only way to damage the Commander; direct contact is defensive only.
 - Radio panel renamed KOBSTATION. Each play starts a fresh live connection, now playing reads the station's static feed first with the live API as fallback (every 15 seconds), shows live sessions with the DJ's name, and shows what is up next.
