@@ -1,4 +1,4 @@
-# Cores&Orbs
+# Orbs
 
 A standalone, browser-based 2D neon arcade survival game. The player steers a glowing Core through an arena, dodges hazards, collects temporary perks, and progresses through Survival or Campaign stages.
 

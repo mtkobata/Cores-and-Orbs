@@ -1,10 +1,10 @@
-# Cores&Orbs — Developer Handoff
+# Orbs — Developer Handoff
 
 This document captures the decisions and context needed to continue development without repeating earlier experiments. It is based on the project discussion and inspection of the latest 1.20.14 HTML source.
 
 ## 1. Project identity
 
-- Current name: **Cores&Orbs** (formerly KOBS ARC / KOBS ARCADE).
+- Current name: **Orbs** (previously Cores&Orbs) (formerly KOBS ARC / KOBS ARCADE).
 - Genre: fast 2D top-down arcade survival / dodge game.
 - Platform: standalone browser HTML, Canvas 2D, responsive keyboard and touch controls.
 - Visual direction: dark neon arcade / deep-space arena, angular hazards, luminous geometric Core characters.

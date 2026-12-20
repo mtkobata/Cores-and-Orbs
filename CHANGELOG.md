@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.20.18 — Renamed to Orbs
+- The game is now called Orbs everywhere players see it (page title, game window header, footer). Save files still say Cores&Orbs inside so older exports keep importing.
+
 ## 1.20.17 — Floating joystick
 - Touch control is now a floating joystick: touch anywhere on the screen while playing (not just on the Core) and drag; the Core moves the way you drag, so the Core stays visible. The stick re-centres if you drag past its edge, so reversing is instant. A ring and knob show where it is.
 - Full speed is reached in about 100 ms and a reversal takes about 150 ms in the headless-Chrome test (was a chase toward the finger with extra smoothing).
