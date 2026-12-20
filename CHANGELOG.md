@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.20 — HUD no longer sits under the control buttons
+- The top HUD row (Health, Core, Campaign, Size, Extra Lives) now stops short of the full-screen button and the JOYSTICK/FOLLOW toggle, so the toggle no longer covers the Size and Extra Lives panels. On a narrow phone the HUD wraps onto a second row instead.
+- The two BUILD labels on the page (header pill and footer) said 1.19.8; they now say 1.20.20.
+- Layout-only change; controls, mechanics and visuals are unchanged. Not checked on a real phone.
+
 ## 1.20.19 — Gentler Campaign pacing
 - Campaign stages now start easier and ramp more slowly: each of the first 10 stages starts 12 seconds of difficulty above the last (was 20), so stages 1 to 4 feel closer to a relaxed first minute and the hardest spawn rate arrives around stage 10 instead of stage 7.
 - After stage 10 the difficulty keeps rising a little every stage up to stage 50 (it used to stop changing after stage 10), mainly through faster enemies and hazards, reaching the old top speed around stage 50.
