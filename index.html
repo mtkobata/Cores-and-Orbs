@@ -139,9 +139,22 @@ canvas{image-rendering:auto}
 .healthbar{height:9px;border:1px solid rgba(255,255,255,.13);background:#111827;border-radius:20px;overflow:hidden}
 .healthbar i{display:block;width:100%;height:100%;border-radius:20px;background:linear-gradient(90deg,#d8ff35,#8df35a);box-shadow:0 0 12px rgba(216,255,53,.35);transition:width .16s ease,background .16s ease}
 body.mode-selecting .runhud,body.mode-selecting .questhud{display:none!important}.runhud{position:absolute;z-index:3;top:8px;left:8px;right:8px;bottom:8px;display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap;pointer-events:none}.hudstat{box-sizing:border-box;min-width:55px;min-height:62px;padding:7px 9px;background:linear-gradient(155deg,rgba(13,20,35,.42),rgba(5,9,18,.28));border:1px solid rgba(150,180,210,.18);border-radius:9px;display:flex;flex-direction:column;justify-content:center;gap:6px;backdrop-filter:blur(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 2px 8px rgba(0,0,0,.10)}.hudstat small{font-size:8px;line-height:1;color:#9ba8bd;font-weight:900;letter-spacing:.16em}.hudstat strong{font:900 10px ui-monospace,monospace;color:#e8edf5;white-space:nowrap}.hudstat.hull strong{color:#d8ff35}.hudstat.hull.health-warn{border-color:rgba(255,83,112,.62);box-shadow:inset 0 0 12px rgba(255,63,104,.10),0 0 10px rgba(255,63,104,.10);animation:healthWarn 1.25s ease-in-out infinite}.hudstat.hull.health-critical{border-color:rgba(255,63,104,.9);box-shadow:inset 0 0 16px rgba(255,63,104,.17),0 0 15px rgba(255,63,104,.2);animation:healthCritical .62s ease-in-out infinite}@keyframes healthWarn{50%{border-color:rgba(255,83,112,.24);box-shadow:inset 0 0 4px rgba(255,63,104,.04)}}@keyframes healthCritical{50%{border-color:rgba(255,63,104,.25);box-shadow:inset 0 0 5px rgba(255,63,104,.05),0 0 3px rgba(255,63,104,.05)}}.hudstat.hudlives{min-width:88px}.hudstat.hudlives strong{font-size:13px;letter-spacing:2px;color:#d8ff35;text-shadow:0 0 8px rgba(216,255,53,.28)}.hudstat.hudlives strong .empty{color:#596579;text-shadow:none}.hudstat.hudcombo{min-width:76px}.hudstat.hudcombo strong{color:#d8ff35;text-shadow:0 0 9px rgba(216,255,53,.3)}.combobar{height:3px;width:100%;margin-top:1px;border-radius:4px;overflow:hidden;background:rgba(150,170,195,.18)}.combobar i{display:block;width:0;height:100%;border-radius:4px;background:#d8ff35;box-shadow:0 0 7px rgba(216,255,53,.65);transition:width .08s linear}.hudstat.hudsize{min-width:76px;align-items:center;justify-content:center;gap:5px}.hudsizevisual{display:flex;align-items:center;justify-content:center;gap:7px;height:22px;min-height:22px;line-height:0}.hudsizevisual i{display:block;flex:0 0 auto;border-radius:50%;box-sizing:border-box;border:1px solid rgba(145,160,190,.52);background:radial-gradient(circle at 35% 30%,rgba(160,180,215,.18),rgba(55,70,100,.12));opacity:.58;transition:all .2s ease}.hudsizevisual i:nth-child(1){width:7px;height:7px}.hudsizevisual i:nth-child(2){width:12px;height:12px}.hudsizevisual i:nth-child(3){width:18px;height:18px}.hudsizevisual i.active{opacity:1;border-color:#d8ff35;background:radial-gradient(circle at 35% 30%,#fff 0%,#d8ff35 35%,#8cae22 100%);box-shadow:0 0 5px #d8ff35,0 0 10px rgba(216,255,53,.55)}.hudhealthbar{height:3px;width:100%;background:#273142;border-radius:5px;overflow:hidden;margin-top:2px}.hudhealthbar i{display:block;width:100%;height:100%;background:#d8ff35;transition:width .15s ease,background .15s ease}.hudperks{position:absolute;right:8px;bottom:8px;margin:0;max-width:48%;overflow:hidden;text-overflow:clip;white-space:pre-line;overflow-wrap:anywhere;line-height:1.45;padding:6px 8px;background:rgba(5,9,18,.32);border:1px solid rgba(216,255,53,.16);border-radius:5px;color:#d8ff35;font:800 8px ui-monospace,monospace;letter-spacing:.05em}.hudperks.perk-expiring{color:#ffbd62;border-color:rgba(255,174,75,.72);animation:perkExpiring .55s ease-in-out infinite}.questhud{position:absolute;z-index:4;left:9px;bottom:9px;width:min(230px,48%);padding:7px 9px;border:1px solid rgba(255,211,106,.28);border-radius:7px;background:rgba(5,9,18,.48);backdrop-filter:blur(3px);pointer-events:none;box-sizing:border-box}.questhudtop{display:flex;justify-content:space-between;gap:6px;align-items:center;font:800 7px ui-monospace,monospace;letter-spacing:.12em;color:#ffd36a}.questhudname{display:block;margin-top:4px;color:#f0f3f8;font:900 9px ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.questhudbar{height:3px;margin-top:5px;border-radius:5px;background:rgba(150,170,195,.2);overflow:hidden}.questhudbar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ffb347,#ffe58a);box-shadow:0 0 7px rgba(255,211,106,.45);transition:width .2s}.questhud.done{border-color:rgba(139,169,93,.65)}.questhud.done .questhudtop{color:#c9f47a}.questhud.done .questhudbar i{background:#c9f47a}@media(max-width:520px){.questhud{left:5px;bottom:5px;width:min(190px,48%);padding:5px 7px}.questhudtop{font-size:6px}.questhudname{font-size:8px}}@keyframes perkExpiring{50%{border-color:rgba(255,174,75,.18);box-shadow:0 0 9px rgba(255,174,75,.18)}}@media(max-width:520px){.runhud{gap:4px;top:5px;left:5px;right:5px;bottom:5px}.hudperks{right:5px;bottom:5px;max-width:62%;white-space:pre-line;line-height:1.4}.hudstat{min-width:0;min-height:58px;padding:6px 7px;gap:5px}.hudstat small{font-size:6px}.hudstat strong{font-size:9px}.hudstat.hudsize{min-width:66px}.hudsizevisual{gap:5px}.hudstat.hudlives strong{font-size:12px}.hudperks{max-width:100%;margin-left:0;font-size:7px;padding:4px 6px}}
+
+/* v1.20.16 mobile view: the stage never wider than the screen, optional full-screen view, no long-press callouts */
+.stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.focusbtn{position:absolute;top:8px;right:8px;z-index:30;width:36px;height:36px;border-radius:8px;border:1px solid #4b5a73;background:#0b1018cc;color:var(--lime);font-size:18px;line-height:1;padding:0;opacity:.8}
+.focusbtn:hover,.focusbtn:focus-visible{opacity:1;border-color:var(--lime)}
+.rotatehint{display:none;position:absolute;left:0;right:0;bottom:8px;z-index:30;text-align:center;font-size:10px;letter-spacing:.12em;color:var(--lime);pointer-events:none}
+#focusBackdrop{display:none}
+body.focus-on{overflow:hidden}
+body.focus-on #focusBackdrop{display:block;position:fixed;inset:0;z-index:99;background:#000}
+body.focus-on .stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;width:min(100vw,calc(100dvh*16/9));height:min(100dvh,calc(100vw*9/16));min-height:0;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+@media (orientation:portrait){body.focus-on .rotatehint{display:block}}
+@media(max-width:760px){.stagewrap{padding:0}.stage{min-height:0;max-height:none;border-radius:0;border-left:0;border-right:0}.gamecard{margin-left:-12px;margin-right:-12px}}
 </style>
 </head>
 <body>
+<div id="focusBackdrop"></div>
 <div class="shell">
   <header class="top">
     <div class="brand"><div class="mark"></div><div><div class="brandname">Cores<span>&amp;Orbs</span></div><div class="tag">HOUSE OF THE UNDERGROUND // GAME DIVISION</div></div></div>
@@ -154,7 +167,7 @@ body.mode-selecting .runhud,body.mode-selecting .questhud{display:none!important
   <main class="layout">
     <section class="gamecard">
       <div class="gamehead"><b>Cores&amp;Orbs // PLAY MODES</b><span class="live" id="status">SYSTEM READY</span></div>
-      <div class="stagewrap"><div class="stage" id="stage">
+      <div class="stagewrap"><div class="stage" id="stage"><button type="button" id="focusBtn" class="focusbtn" aria-label="Full screen view" title="Full screen view">&#x26F6;</button><div class="rotatehint" id="rotateHint">TURN YOUR PHONE SIDEWAYS FOR A BIGGER VIEW</div>
         <div class="runhud" id="runHud" aria-live="polite"><div class="hudstat hull"><small>HEALTH</small><strong id="hudHealth">100%</strong><div class="hudhealthbar"><i id="hudHealthBar"></i></div></div><div class="hudstat"><small>CORE</small><strong id="hudOrb">GENESIS</strong></div><div class="hudstat" id="campaignHud" style="display:none"><small>CAMPAIGN</small><strong id="campaignHudValue">STAGE 01</strong></div><div class="hudstat hudsize"><small>SIZE</small><span id="hudSize" class="hudsizevisual" aria-label="Core size"><i></i><i></i><i></i></span></div><div class="hudstat hudlives"><small>EXTRA LIVES</small><strong id="hudLives">♥ ♥ ♥</strong></div><div class="hudstat hudcombo"><small>DODGE COMBO</small><strong id="hudCombo">—</strong><div class="combobar"><i id="hudComboBar"></i></div></div><div class="hudperks" id="hudPerks">NO RUN PERKS</div></div><div class="questhud" id="questHud"><div class="questhudtop"><span>⚡ SIDE QUEST</span><span id="questHudProgress">0 / 1</span></div><strong class="questhudname" id="questHudName">LOADING QUEST</strong><div class="questhudbar"><i id="questHudBar"></i></div></div><canvas id="game" width="960" height="540" aria-label="Dodge game arena"></canvas>
         <div class="overlay" id="overlay"><div class="modal"><div class="mini">CORE SYSTEM ONLINE</div><h2 id="modalTitle">READY TO <span style="color:var(--lime)">GO?</span></h2><p id="modalText">Move with WASD or arrow keys. On touchscreens, drag to steer. Read the hazard shapes, collect energy and survive as long as you can.</p><div class="endTip" id="endTip"><small>DID YOU KNOW?</small><p id="endTipText"></p></div><div id="modePicker" class="modepicker hidden"><button class="modechoice" id="survivalMode"><b>∞ &nbsp; SURVIVAL</b><small>Endless challenges. Chase your highest score.</small></button><button class="modechoice" id="levelsMode"><b>▸ &nbsp; CAMPAIGN</b><small>Timed challenges. Clear each stage to progress.</small><small id="campaignUnlockText">STAGE 01 AVAILABLE</small></button></div><div id="campaignStageList" class="campaign-stage-list hidden" aria-label="Campaign stages"></div><div id="adminStageTools" class="admin-stage-tools" aria-label="Admin stage testing"><label for="adminStageNumber">ADMIN TEST // JUMP TO ANY STAGE (1–50)</label><input id="adminStageNumber" type="number" min="1" max="50" value="1"><button id="adminStageLaunch" type="button">TEST STAGE</button></div><button class="primary" id="startBtn">CHOOSE GAME MODE</button><button class="secondary" id="changeModeBtn" style="display:none;width:100%;margin-top:9px">CHANGE GAME MODE</button></div></div>
       </div></div>
@@ -191,10 +204,11 @@ body.mode-selecting .runhud,body.mode-selecting .questhud{display:none!important
 const safeGet=(key,fallback=null)=>{try{const value=localStorage.getItem(key);return value===null?fallback:value}catch(e){return fallback}};
 const safeSet=(key,value)=>{try{localStorage.setItem(key,String(value));return true}catch(e){return false}};
 const safeJSON=(key,fallback)=>{try{const value=safeGet(key);return value===null?fallback:JSON.parse(value)}catch(e){return fallback}};
-const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d',{desynchronized:true});
 const W=960,H=540;
 function configureCanvas(){
- const ratio=Math.min(2.5,Math.max(1,window.devicePixelRatio||1));
+ const coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+ const ratio=Math.min(coarse?1.5:2.5,Math.max(1,window.devicePixelRatio||1));
  const width=Math.round(W*ratio),height=Math.round(H*ratio);
  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
  ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -695,9 +709,9 @@ function update(dt){
  if(bossActive){bossOrbitSpawn=Math.max(0,bossOrbitSpawn-dt);const orbitPickupPresent=pickups.some(p=>p.type==='orbit');if(bossOrbitSpawn<=0&&orbitField<=0&&!orbitPickupPresent&&pickups.length<pickupLimit){spawnPickup('orbit');bossOrbitSpawn=14;}}
  let ax=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0);
  let ay=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0);
- if(pointer){const dx=pointer.x-player.x,dy=pointer.y-player.y,d=Math.hypot(dx,dy);if(d>5){ax=dx/d;ay=dy/d}else{ax=0;ay=0}}
- const mag=Math.hypot(ax,ay)||1,stage=coreStageIndex(),handling=1-stage*.06,
- targetSpeed=(boost>0?410:350)*(1-stage*.06)*(1+runPerks.speed*.12),accel=Math.min(1,dt*15*handling);
+ if(pointer){const dx=pointer.x-player.x,dy=pointer.y-player.y,d=Math.hypot(dx,dy);if(d>5){const k=pointer.touch?Math.min(1,d/36):1;ax=dx/d*k;ay=dy/d*k}else{ax=0;ay=0}}
+ const mag=Math.max(1,Math.hypot(ax,ay)),stage=coreStageIndex(),handling=1-stage*.06,
+ targetSpeed=(boost>0?410:350)*(1-stage*.06)*(1+runPerks.speed*.12),accel=Math.min(1,dt*(pointer&&pointer.touch?34:15)*handling);
  player.vx+=(ax/mag*targetSpeed-player.vx)*accel;player.vy+=(ay/mag*targetSpeed-player.vy)*accel;
  if(!ax&&!ay){const drag=Math.pow(.0008,dt);player.vx*=drag;player.vy*=drag}
  // Toroidal arena: crossing any edge carries the Core to the opposite side.
@@ -1317,7 +1331,7 @@ function render(t){
  ctx.restore();
 }
 function loop(now){if(state!=='playing')return;const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);render(now);if(state==='playing')requestAnimationFrame(loop)}
-function toCanvas(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function toCanvas(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H,touch:e.pointerType==='touch'}}
 canvas.addEventListener('pointerdown',e=>{pointer=toCanvas(e);canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pointer=toCanvas(e)});
 canvas.addEventListener('pointerup',()=>pointer=null);canvas.addEventListener('pointercancel',()=>pointer=null);
@@ -1419,6 +1433,24 @@ audio.addEventListener('playing',refreshNowPlaying);
 refreshNowPlaying();
 setInterval(refreshNowPlaying,15000);
 safeSet('ka_save_version','1');sync();reset();render(0);
+(function(){
+ const btn=$('focusBtn'),stageEl=$('stage');
+ function isOn(){return document.body.classList.contains('focus-on')}
+ async function setFocus(on){
+  document.body.classList.toggle('focus-on',on);
+  btn.textContent=on?'\u2715':'\u26F6';btn.setAttribute('aria-label',on?'Exit full screen view':'Full screen view');
+  try{
+   if(on){if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}
+   else{if(document.fullscreenElement)await document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}
+  }catch(err){}
+  window.dispatchEvent(new Event('resize'));
+ }
+ btn.addEventListener('click',e=>{e.stopPropagation();setFocus(!isOn())});
+ btn.addEventListener('pointerdown',e=>e.stopPropagation());
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isOn())setFocus(false)});
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOn())setFocus(false)});
+})();
+
 })();
 </script>
 </body>
