@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.20.17 — Floating joystick
+- Touch control is now a floating joystick: touch anywhere on the screen while playing (not just on the Core) and drag; the Core moves the way you drag, so the Core stays visible. The stick re-centres if you drag past its edge, so reversing is instant. A ring and knob show where it is.
+- Full speed is reached in about 100 ms and a reversal takes about 150 ms in the headless-Chrome test (was a chase toward the finger with extra smoothing).
+- The page does not scroll or select text under the thumb during a run (touch devices only).
+- A JOYSTICK / FOLLOW button in the top right of the game window (touch devices only) switches back to the old follow-the-finger control. The choice is saved. Keyboard and mouse controls are unchanged.
+- Tested in headless Chrome at 390x844 and 844x390 with touch from a far corner of the screen: no errors, joystick shows and hides, toggle works. Not measured on a real phone.
+
 ## 1.20.16 — Mobile touch and view
 - Touch steering: faster response on touch only (keyboard feel unchanged), and the Core eases in near the finger instead of jittering. Top speed is the same.
 - Canvas resolution is capped at 1.5x on touch devices (was up to 2.5x, about 2.8x more pixels per frame) to cut lag, plus the low-latency canvas hint where the browser supports it.
