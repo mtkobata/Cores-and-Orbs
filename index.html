@@ -275,7 +275,8 @@ let gameMode='survival',campaignLevel=Math.max(1,Number(safeGet('ka_campaign_lev
 const STAGE_DURATIONS=[60,60,60,60,0,60,60,60,60,0];
 function stageDuration(n){return STAGE_DURATIONS[(n-1)%STAGE_DURATIONS.length]||0}
 function isBossStage(n){return n%5===0}
-function stageDifficultyTime(){return (campaignLevel-1)*20+stageElapsed}
+function stageBaseTime(n){return n<=10?(n-1)*12:108+(n-10)*6.5}
+function stageDifficultyTime(){return stageBaseTime(campaignLevel)+stageElapsed}
 let cameraShake=0,health=100,nearMissCombo=0,nearMissWindow=0;
 let bossActive=false,boss=null,bossProjectiles=[],bossNotice=0,bossRewarded=false,bossOrbitSpawn=0;
 let obstacles=[],pickups=[],particles=[],xpPopups=[],pickupRings=[],keys={},pointer=null;
