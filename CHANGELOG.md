@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.20.19 — Gentler Campaign pacing
+- Campaign stages now start easier and ramp more slowly: each of the first 10 stages starts 12 seconds of difficulty above the last (was 20), so stages 1 to 4 feel closer to a relaxed first minute and the hardest spawn rate arrives around stage 10 instead of stage 7.
+- After stage 10 the difficulty keeps rising a little every stage up to stage 50 (it used to stop changing after stage 10), mainly through faster enemies and hazards, reaching the old top speed around stage 50.
+- Boss behaviour, stage lengths, rewards and Survival mode are unchanged.
+- Checked with the numbers and a headless run of stage 1 and boss stages 10 and 40 (no errors). Not play-tested by a person, so tell me if a stage feels too easy or too hard.
+
 ## 1.20.18 — Renamed to Orbs
 - The game is now called Orbs everywhere players see it (page title, game window header, footer). Save files still say Cores&Orbs inside so older exports keep importing.
 
