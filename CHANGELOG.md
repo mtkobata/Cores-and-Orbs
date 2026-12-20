@@ -2,6 +2,7 @@
 
 ## 1.20.20 — HUD no longer sits under the control buttons
 - The top HUD row (Health, Core, Campaign, Size, Extra Lives) now stops short of the full-screen button and the JOYSTICK/FOLLOW toggle, so the toggle no longer covers the Size and Extra Lives panels. On a narrow phone the HUD wraps onto a second row instead.
+- The two BUILD labels on the page (header pill and footer) said 1.19.8; they now say 1.20.20.
 - Layout-only change; controls, mechanics and visuals are unchanged. Not checked on a real phone.
 
 ## 1.20.19 — Gentler Campaign pacing
