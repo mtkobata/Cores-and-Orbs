@@ -3,6 +3,10 @@
 ## Unreleased — Search and sharing
 - Added a description, share preview (title and image for WhatsApp, Instagram and similar), structured data, robots.txt and sitemap.xml so Google and AI assistants can find and describe Orbs.
 
+## Unreleased — Flag next to the language selector
+- A small flag (drawn as a picture, so it shows on Windows too) now sits next to the language selector: UK for English, Brazil for Portuguese, Spain for Spanish, France for French.
+- Portuguese is now Brazilian Portuguese (the first version used European wording such as "ecrã" and "telemóvel").
+
 ## Unreleased — Languages (English, Português, Español, Français)
 - New language selector in the header. It shares the choice with kobs.uk and REALMS through a kobs.uk cookie, so a language picked there opens here too.
 - Menus, HUD, stage and boss text, perks, achievements, quests and the on-canvas labels are translated. Anything not translated stays in English. Core and trail names, and the names inside achievement lists, stay English.
