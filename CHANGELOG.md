@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Search and sharing
+- Added a description, share preview (title and image for WhatsApp, Instagram and similar), structured data, robots.txt and sitemap.xml so Google and AI assistants can find and describe Orbs.
+
 ## Unreleased — Flag next to the language selector
 - A small flag (drawn as a picture, so it shows on Windows too) now sits next to the language selector: UK for English, Brazil for Portuguese, Spain for Spanish, France for French.
 - Portuguese is now Brazilian Portuguese (the first version used European wording such as "ecrã" and "telemóvel").
