@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Languages (English, Português, Español, Français)
+- New language selector in the header. It shares the choice with kobs.uk and REALMS through a kobs.uk cookie, so a language picked there opens here too.
+- Menus, HUD, stage and boss text, perks, achievements, quests and the on-canvas labels are translated. Anything not translated stays in English. Core and trail names, and the names inside achievement lists, stay English.
+- Translations were written by Claude and have not been proof-read by native speakers. Checked in a simulated page (no errors, strings swap); not play-tested by a person.
+- Gameplay, saves and progress are unchanged.
+
 ## 1.20.20 — HUD no longer sits under the control buttons
 - The top HUD row (Health, Core, Campaign, Size, Extra Lives) now stops short of the full-screen button and the JOYSTICK/FOLLOW toggle, so the toggle no longer covers the Size and Extra Lives panels. On a narrow phone the HUD wraps onto a second row instead.
 - The two BUILD labels on the page (header pill and footer) said 1.19.8; they now say 1.20.20.
