@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.0 — New boss: The Warden
+- Campaign stages 10, 20, 30, 40 and 50 now have a new boss, the Warden. The Phantom Commander stays on 5, 15, 25, 35 and 45 and plays exactly as before.
+- The Warden moves between five spots across the whole arena and warns before every attack: RING GATE (rings of shots with a marked safe gap), LANCE BEAMS (lock-on lines, then beams) and SPIRAL STORM (turning streams of shots). Later phases add more beams, turning beams, a second ring and shots while it moves.
+- Same rules as before: movement only, and only ORBITAL satellites damage the exposed core. Its armour stays open longer than the Commander's but shuts after one hit. Twelve impacts to win, same reward.
+- Boss briefings, attack names and results are translated (the Commander briefing had been showing in English in every language).
+- Balance measured with an automatic player, 80 fights per setting: the strong and average settings beat both bosses nearly every time (Warden 75 to 86 seconds, Commander 89 to 132), and the weak setting won 40 of 80 against the Warden and 50 of 80 against the Commander. Not play-tested by a person.
+
 ## 1.21.1 — Replaying a stage no longer locks later ones
 - Going back to an earlier Campaign stage used to reset saved progress to that stage. The highest unlocked stage is now kept separately.
 - Players who already lost progress get it back up to the highest stage they have a saved score on.
