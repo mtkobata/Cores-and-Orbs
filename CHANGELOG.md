@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.24.0 — Online leaderboard and save import
+- Leaderboard for Survival: top 20 today (UTC day) and all time. Open it from the mode screen, the results screen or the TOP PLAYERS card. Players pick a nickname once; after that their best scores are added automatically. They can rename or remove themselves.
+- Each run gets a ticket from the server when it starts. A score is refused if the ticket is missing, already used or too new for the time claimed, or if the score is higher than a run of that length could reach. The game runs in the browser, so this stops easy fakes, not a determined cheat.
+- Nicknames that look alike count as the same, and offensive and official-looking names are refused. IP addresses are not stored.
+- The database script is `supabase/20261225_orbs_leaderboard.sql` (Supabase project kobs-realms, private schema `orbs`). To hide a player: `update orbs.players set hidden = true where name = '...'`.
+- New IMPORT SAVE button. The iPhone install steps already mentioned importing, but the game had no import. A save file carries the leaderboard nickname and its private key, so players should not share it.
+- All text in four languages. Tested in headless Chrome against a local copy of the database.
+
 ## 1.23.0 — Two new bosses: The Swarm and The Vortex
 - Boss order is now Commander, Warden, Swarm, Vortex on stages 5, 10, 15 and 20, then round again up to stage 50 (Warden).
 - The Swarm is a shell game: one core glows, the cores swap places while shooting, then stop. Satellites must hit the real one; a decoy wastes a satellite and fires a burst. Satellites lean towards the nearest core, so they never give the answer away.
