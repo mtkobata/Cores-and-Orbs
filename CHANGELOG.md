@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.2 — Less delay on phones
+- Joystick: full speed after 14 pixels of drag (was 36), and a full reverse after 40 (was 88). The circle is a little smaller.
+- The space backdrop is painted once instead of being rebuilt from ten gradients every frame. On touch, most stars no longer twinkle.
+- On touch, the game draws only as many pixels as the screen shows, HUD panels no longer blur the game behind them, and HUD text updates ten times a second.
+- Frame saver: if a phone still cannot hold a smooth frame rate, glow effects switch off and resolution drops. It is measured during play and remembered for a week (`ka_saver`). With `?admin=1` the row below the game shows the frame rate.
+- Headless Chrome with the processor slowed four times, in Portuguese: 17 frames a second before, 59 after. Not measured on a real phone. Computer controls are unchanged.
+
 ## 1.22.1 — Joystick button moved off the play area
 - The JOYSTICK / FOLLOW button moved from the top right of the game to the row below it, next to SFX. The top row of the HUD gets that space back. In full-screen view, leave full screen to change it. The controls themselves are unchanged.
 
