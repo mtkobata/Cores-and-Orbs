@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.23.0 — Two new bosses: The Swarm and The Vortex
+- Boss order is now Commander, Warden, Swarm, Vortex on stages 5, 10, 15 and 20, then round again up to stage 50 (Warden).
+- The Swarm is a shell game: one core glows, the cores swap places while shooting, then stop. Satellites must hit the real one; a decoy wastes a satellite and fires a burst. Satellites lean towards the nearest core, so they never give the answer away.
+- The Vortex drags the Core in. GRAVITY WELL pulls hard and draws debris from the edges, ORBIT SHARDS curve as they fly, COLLAPSE sends waves with a marked gap. The pull stops while its core is open.
+- Same rules and reward as the other bosses, and translated in all four languages.
+- Balance measured with an automatic player, 80 fights per setting. Weak setting: Swarm won 63, Vortex won 37. Strong and average settings won 77 or more of 80 against both. Not play-tested by a person.
+
+## 1.22.2 — Less delay on phones
+- Joystick: full speed after 14 pixels of drag (was 36), and a full reverse after 40 (was 88). The circle is a little smaller.
+- The space backdrop is painted once instead of being rebuilt from ten gradients every frame. On touch, most stars no longer twinkle.
+- On touch, the game draws only as many pixels as the screen shows, HUD panels no longer blur the game behind them, and HUD text updates ten times a second.
+- Frame saver: if a phone still cannot hold a smooth frame rate, glow effects switch off and resolution drops. It is measured during play and remembered for a week (`ka_saver`). With `?admin=1` the row below the game shows the frame rate.
+- Headless Chrome with the processor slowed four times, in Portuguese: 17 frames a second before, 59 after. Not measured on a real phone. Computer controls are unchanged.
+
 ## 1.22.1 — Joystick button moved off the play area
 - The JOYSTICK / FOLLOW button moved from the top right of the game to the row below it, next to SFX. The top row of the HUD gets that space back. In full-screen view, leave full screen to change it. The controls themselves are unchanged.
 
