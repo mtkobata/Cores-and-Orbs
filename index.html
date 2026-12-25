@@ -908,7 +908,7 @@ function end(){
  $('startBtn').textContent='RETRY';$('changeModeBtn').style.display=innerWidth<=760||innerHeight<=500?'inline-block':'block';showEndRunTip();
  if(!adminTestMode)offerShare(gameMode==='levels'?`I scored ${final} on stage ${campaignLevel} of Orbs. Can you beat me?`:`I scored ${final} in Orbs and survived ${Math.floor(elapsed)} seconds. Can you beat me?`);
  if(gameMode==='survival'&&!adminTestMode)boardEnd(final,elapsed);
-$('overlay').classList.remove('hidden');$('status').textContent='RUN COMPLETE';sync();syncProfile();render(performance.now());
+$('overlay').classList.remove('hidden');$('status').textContent='RUN COMPLETE';sync();syncRunHud();$('score').textContent=fmt(final);syncProfile();render(performance.now());
 }
 function spawnObstacle(){
  if(obstacles.length>=44)return;
