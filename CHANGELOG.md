@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.23.0 — Two new bosses: The Swarm and The Vortex
+- Boss order is now Commander, Warden, Swarm, Vortex on stages 5, 10, 15 and 20, then round again up to stage 50 (Warden).
+- The Swarm is a shell game: one core glows, the cores swap places while shooting, then stop. Satellites must hit the real one; a decoy wastes a satellite and fires a burst. Satellites lean towards the nearest core, so they never give the answer away.
+- The Vortex drags the Core in. GRAVITY WELL pulls hard and draws debris from the edges, ORBIT SHARDS curve as they fly, COLLAPSE sends waves with a marked gap. The pull stops while its core is open.
+- Same rules and reward as the other bosses, and translated in all four languages.
+- Balance measured with an automatic player, 80 fights per setting. Weak setting: Swarm won 63, Vortex won 37. Strong and average settings won 77 or more of 80 against both. Not play-tested by a person.
+
 ## 1.22.2 — Less delay on phones
 - Joystick: full speed after 14 pixels of drag (was 36), and a full reverse after 40 (was 88). The circle is a little smaller.
 - The space backdrop is painted once instead of being rebuilt from ten gradients every frame. On touch, most stars no longer twinkle.

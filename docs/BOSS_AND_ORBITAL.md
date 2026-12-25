@@ -66,7 +66,9 @@ The current stage briefing still describes direct Core collision as the damage m
 
 ## Boss roster (from 1.22.0)
 
-- `BOSSES` in `index.html` holds each boss's names, briefing and attack names; `bossKindFor(stage)` picks one. Commander: 5, 15, 25... Warden: 10, 20, 30...
+- `BOSSES` in `index.html` holds each boss's names, briefing and attack names; `bossKindFor(stage)` picks one. `BOSS_ORDER` repeats every 20 stages: Commander, Warden, Swarm, Vortex.
 - Shared by all bosses: ORBITAL damage, contact rules, projectiles, retaliation, impact bar, 12 impacts, four phases.
 - The Warden loop is charge (warning) > fire > open (exposed) > move (shielded). `wardenAim()` locks the attack at the start of the charge so the warning always matches what is fired. One impact per opening.
 - Beams produce nothing to capture, so they end with three slow aimed shots.
+- The Swarm: `boss.x/y` always follow the real drone, so never draw a label, bar or attack from there after the reveal. `bossTarget()` aims satellites at the nearest drone and `swarmStrike()` settles real or decoy.
+- The Vortex: `boss.pull` moves the player directly and drops to zero while open. Keep it well below the slowest Core speed. PHASE ignores the pull.
