@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.21.1 — Replaying a stage no longer locks later ones
+- Going back to an earlier Campaign stage used to reset saved progress to that stage. The highest unlocked stage is now kept separately.
+- Players who already lost progress get it back up to the highest stage they have a saved score on.
+
+## 1.21.0 — Share your score and install on phone
+- New SHARE SCORE button after a finished run or a cleared stage. It opens the phone's own share menu (WhatsApp, Messages and so on) with the score and a link to the game. Where there is no share menu it copies the text instead. Not shown for admin test runs.
+- Orbs can be installed on the home screen with its own icon and opens without browser bars. An INSTALL APP button shows under the game where the browser supports it, with instructions on iPhone and iPad.
+- On iPhone and iPad the installed app keeps separate progress from the browser, so the instructions say to export the save first.
+- The "Did you know?" tip now sits below the buttons on the results screen, and the buttons are more compact on phones, so RETRY and SHARE SCORE are reachable without scrolling in portrait.
+- Text added in all four languages. Gameplay, saves and progress are unchanged.
+
 ## Unreleased — Search and sharing
 - Added a description, share preview (title and image for WhatsApp, Instagram and similar), structured data, robots.txt and sitemap.xml so Google and AI assistants can find and describe Orbs.
 
