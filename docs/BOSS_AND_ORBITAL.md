@@ -63,3 +63,10 @@ The Core has an intelligent defensive system: captured enemy shots become two sm
 ## Known text mismatch
 
 The current stage briefing still describes direct Core collision as the damage method. This is stale text. Update it to say: “Collect ORBITAL to capture up to two incoming shots. Keep moving to position the orbiting satellites; they can damage the Commander only while its core is exposed. Direct contact is defensive only.”
+
+## Boss roster (from 1.22.0)
+
+- `BOSSES` in `index.html` holds each boss's names, briefing and attack names; `bossKindFor(stage)` picks one. Commander: 5, 15, 25... Warden: 10, 20, 30...
+- Shared by all bosses: ORBITAL damage, contact rules, projectiles, retaliation, impact bar, 12 impacts, four phases.
+- The Warden loop is charge (warning) > fire > open (exposed) > move (shielded). `wardenAim()` locks the attack at the start of the charge so the warning always matches what is fired. One impact per opening.
+- Beams produce nothing to capture, so they end with three slow aimed shots.
