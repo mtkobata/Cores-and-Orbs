@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.22.1 — Joystick button moved off the play area
+- The JOYSTICK / FOLLOW button moved from the top right of the game to the row below it, next to SFX. The top row of the HUD gets that space back. In full-screen view, leave full screen to change it. The controls themselves are unchanged.
+
 ## 1.22.0 — New boss: The Warden
 - Campaign stages 10, 20, 30, 40 and 50 now have a new boss, the Warden. The Phantom Commander stays on 5, 15, 25, 35 and 45 and plays exactly as before.
 - The Warden moves between five spots across the whole arena and warns before every attack: RING GATE (rings of shots with a marked safe gap), LANCE BEAMS (lock-on lines, then beams) and SPIRAL STORM (turning streams of shots). Later phases add more beams, turning beams, a second ring and shots while it moves.
