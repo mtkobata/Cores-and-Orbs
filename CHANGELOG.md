@@ -4,6 +4,7 @@
 - New game: upright full screen, automatic fire, enemy waves, weapon pickups, a giant boss (Octarion) at the end of every mission, and a hangar with four upgrades and three ships. Survival, Campaign and the old bosses are gone; they are in git history up to 1.24.0.
 - The code is now `game.js` plus the screens in `index.html`. Every picture is a separate file in `art/`, with a guide in `art/README.md`. All art was made for this game.
 - Kept: four languages and the shared kobs.uk language cookie, KOBSTATION radio, score sharing, phone install. Old saves are not deleted but are not used. New progress is saved under `orbs_strike`.
+- Two looks while the style is being decided: 3D metal (`art/`) and anime (`art/anime/`, same file names). Switch with the Art button on the home screen or `?art=anime`. Both are made from the Blender scripts in `tools/art/`.
 - Not in yet: the online leaderboard. It needs a fresh board, because old Survival scores do not compare.
 - Tests: `?admin=1` shows the frame rate, `?boss=1` goes straight to the boss. Checked with an automatic player in headless Chrome, not on a real phone.
 
