@@ -26,7 +26,7 @@ Sources: shmups.wiki "Boghog's bullet hell shmup 101"; gamedeveloper.com "Findin
 **From the Raiden Fighters Remix trailer (26 December 2026)**
 - Added: smoke trails on missiles, restart from the pause menu.
 - Biggest gap with Orbs: the ground. Each stage flies over a place (sea, desert, airfield) with shadows and craters. Orbs only has empty space.
-- Later: small wingmen that fly beside the ship, a practice mode where enemies do not shoot, world ranking, stage and boss music.
+- Later: small wingmen that fly beside the ship, a practice mode where enemies do not shoot, stage and boss music.
 
 ## The Sky Force system, and our version of it (26 December 2026)
 Thierry's direction: learn the whole system and make it our own. Rules come from the Sky Force Reloaded wiki (Game Play, Enemies, Stages) and from frames of a full walkthrough. We copy how things work, never names, art, bosses or stage layouts.

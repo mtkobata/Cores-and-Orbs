@@ -12,6 +12,10 @@ It replaced an earlier dodging game (up to 1.24.0). That version is in the Git h
 - `tools/art/` holds the scripts that made the pictures.
 - `main` goes live by itself on Cloudflare Pages. Work on a branch, which gets its own preview address.
 
+## Ranking
+
+The ranking lives in the Supabase project `kobs-realms`, in its own private schema `orbs`. The scripts are in `supabase/`. The page only calls the public `orbs_*` functions; the key in `game.js` is the publishable one. If stage scores change a lot, measure the highest honest score again and update `orbs.max_stage_score`. `?admin=1` never sends scores.
+
 ## Read before changing things
 - `docs/BALANCE.md`: every number and why it is what it is.
 - `docs/DESIGN_NOTES.md`: rules of the game and what was learned from others.
