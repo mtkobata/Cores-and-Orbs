@@ -50,6 +50,6 @@ def shoot(name,w,h,span,tilt=0,center=(0,0),samples=None):
 lib.mat=cel;lib.shoot=shoot
 import ships
 for M in(ships,):M.mat=cel;M.shoot=shoot
-for l in(1,2,3):ships.ship(l)
+for l in range(1,7):ships.ship(l)
 src=open('rest.py').read().replace("globals()[sys.argv[1]]()","")
 ns={};exec(compile(src,'rest','exec'),ns);ns['mat']=cel;ns['shoot']=shoot;SLASH[:]=[-1,1.0];ns['enemies']();SLASH[0]=0;ns['boss']();ns['icons']()

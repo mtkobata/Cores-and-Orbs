@@ -1,6 +1,12 @@
 # Balance
 
-## Now (3.0.0)
+## Planes and Orbs (3.1.0)
+- `SHIPS`: damage, fire rate and health multiply the hangar upgrades. Gem prices 0, 40, 70, 100, 140, 190. A first win pays 10 gems plus 2 for each new medal.
+- `PETS` and `ABILITY`: prices 0 to 3200 coins, each level costs 1.45 times the last. `STYLE` holds every colour and price; colours change nothing in play.
+- Hits taken by Bubbles or by Titan's plating do not count against the "never hit" medal.
+- Automatic player, two runs of missions 1 to 10: 12 tries each. In a small side test on mission 6 (four tries each) Phantom was the strongest plane and Volt the strongest Orb; Goldie helps income, not survival.
+
+## Core numbers (3.0.0)
 Everything below this section describes earlier versions and is history. The numbers live in `TUNE` and `GEAR` in `game.js`.
 
 - Main gun: 11.5 damage a second at the start, 5% more per cannon step. The firepower bar adds 17% per step, up to 2.5 times at step 10.

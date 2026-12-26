@@ -5,7 +5,7 @@ def core(x,y,z,r,col):
 def engine(x,y,z,r,l,col,glow):
     cyl(x,y,z,r,l,mat(GUN,1,.35),mir=True);ring(x,y-l/2,z,r*.95,r*.16,mat(STEEL,1,.2),'Y',mir=True);ring(x,y+l*.2,z,r,r*.12,mat(col,.7,.3),'Y',mir=True);cyl(x,y-l/2-.03,z,r*.72,.08,mat(glow,0,.3,9),mir=True)
 def ship(level):
-    reset();C,A,G=[('#2f6df0','#dfe7f2','#4fe3ff'),('#7ac70c','#20262f','#d8ff35'),('#e0261b','#ffb21f','#ffc23d')][level-1]
+    reset();C,A,G=[('#2f6df0','#dfe7f2','#4fe3ff'),('#7ac70c','#20262f','#d8ff35'),('#e0261b','#ffb21f','#ffc23d'),('#ffc21f','#20262f','#fff07a'),('#7a3fe0','#c9ced8','#c98bff'),('#e8eef6','#1c8b98','#4ff0d8')][level-1]
     c=mat(C,.55,.28,0,.6);a=mat(A,.8,.3,0,.3);d=mat(DARK,.9,.42);g=mat(GUN,1,.35);s=mat(STEEL,1,.22);gl=mat(G,0,.3,8)
     # fuselage, stacked plates
     prism([(-.3,-1.25),(.3,-1.25),(.36,.1),(.2,1.25),(0,1.95),(-.2,1.25),(-.36,.1)],0,.34,d,.03)
@@ -37,7 +37,26 @@ def ship(level):
         engine(.5,-1.3,.22,.24,.65,C,G);engine(1.05,-1.25,.18,.16,.45,C,G)
         box(1.35,-.45,.5,.42,.055,.05,gl,-.55,mir=True);box(1.45,-.62,.5,.34,.04,.05,gl,-.55,mir=True);box(.62,-.35,.5,.05,.5,.06,gl,mir=True)
         ring(0,-.36,.62,.42,.035,mat(A,1,.2))
+    if level==4: # slim racer, wings swept forward
+        armour([(.32,.1),(.62,.25),(1.5,1.05),(1.62,.75),(.95,-.55),(.32,-.95)],.04,.26,c,d,True)
+        prism([(1.5,1.55),(1.62,1.3),(1.7,.35),(1.54,.45)],.1,.42,a,.02,.78,True)
+        prism([(.34,-.7),(.95,-1.25),(1.0,-1.7),(.5,-1.35),(.34,-1.2)],.06,.36,c,.02,.8,True)
+        cyl(.98,.75,.26,.06,1.1,g,mir=True);cyl(.98,1.3,.26,.08,.13,s,mir=True)
+        engine(.3,-1.35,.26,.2,.7,C,G);box(.75,-.15,.36,.42,.05,.05,gl,.62,mir=True)
+    if level==5: # flying fortress
+        armour([(.32,1.0),(1.0,1.15),(1.5,.7),(1.72,-.2),(1.72,-1.15),(1.2,-1.45),(.32,-1.2)],.04,.44,c,d,True)
+        prism([(.45,1.65),(.95,1.55),(1.08,.75),(.5,.7)],.2,.7,a,.03,.82,True)
+        prism([(1.62,.55),(2.05,.2),(2.12,-1.1),(1.7,-1.35)],.08,.62,c,.03,.8,True)
+        for x in(1.18,1.42):cyl(x,.75,.52,.1,.95,g,mir=True);cyl(x,1.22,.52,.13,.18,s,mir=True)
+        engine(.48,-1.4,.24,.24,.5,C,G);engine(1.08,-1.45,.22,.22,.5,C,G)
+        box(1.88,-.4,.64,.06,.75,.06,gl,mir=True);box(.95,-.25,.52,.5,.07,.05,s,mir=True);box(.95,-.5,.52,.5,.07,.05,gl,mir=True)
+    if level==6: # stealth wing
+        armour([(.3,1.05),(1.95,-.75),(1.75,-1.05),(1.3,-.75),(.95,-1.25),(.6,-.9),(.3,-1.15)],.04,.24,c,d,True)
+        prism([(.45,.75),(1.5,-.45),(1.32,-.55),(.45,.4)],.24,.36,a,.012,.86,True)
+        prism([(1.72,-.5),(1.98,-.72),(2.1,-1.6),(1.86,-1.15)],.08,.4,a,.02,.75,True)
+        cyl(.72,.55,.22,.05,.7,g,mir=True);cyl(.72,.92,.22,.07,.1,s,mir=True)
+        engine(.4,-1.1,.2,.15,.45,A,G);box(.98,-.62,.34,.5,.05,.05,gl,-.6,mir=True)
     shoot('ship%d'%level,420,420,4.7)
 if __name__=='__main__':
-    for l in(1,2,3):
+    for l in range(1,7):
         t=time.time();ship(l);print(l,round(time.time()-t,1),flush=True)

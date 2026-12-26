@@ -39,20 +39,23 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 #home{background:linear-gradient(#070a1800 40%,#070a18cc)}
 #home h1{margin:5vh 0 0;font-size:clamp(68px,21vw,104px);line-height:.9;font-weight:900;letter-spacing:-.05em;background:linear-gradient(#fff,#d8ff35 60%,#7ac70c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px #a5ff0040)}
 #home p{margin:8px 0 0;color:#c2cee8;font-size:15px}
-#homeShip{flex:1 1 0;min-height:110px;max-height:300px;max-width:74%;object-fit:contain;margin:1vh 0;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 22px 26px #0009)}@keyframes bob{50%{transform:translateY(-12px)}}
+.duo{flex:1 1 0;min-height:110px;max-height:300px;width:100%;position:relative;margin:1vh 0}#pilot{margin:-4px 0 8px;font-size:15px;letter-spacing:.12em;color:#d8ff35}#homePet{position:absolute;left:calc(50% - 150px);bottom:4%;width:92px;height:92px;animation:bob 2.6s ease-in-out infinite}#homeShip{width:100%;height:100%;object-fit:contain;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 22px 26px #0009)}@keyframes bob{50%{transform:translateY(-12px)}}
 .stats{display:flex;gap:26px;margin:0 0 14px;text-align:center}.stats small{display:block;font-size:11px;letter-spacing:.1em;color:#93a2c6}.stats b{font-size:19px;font-variant-numeric:tabular-nums}
 .stack{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 .dot{position:absolute;right:26px;top:9px;width:11px;height:11px;border-radius:50%;background:#ff2d4d}
 select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024cc;border:1px solid #ffffff22;border-radius:9px;height:36px;padding:0 8px}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;margin-top:8px}#radioBtn span{margin-left:6px}
 #hangar{background:#0a0c14 url(/art/hangar.jpg) center/cover;gap:10px}
-#hangar::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;padding:4px;border-radius:12px;background:#000a}#tabs button{min-height:40px;border-radius:9px;font-size:12.5px;font-weight:800;color:#cbbd9c}#tabs .on{background:linear-gradient(#ffe08a,#f0a020);color:#2a1400}
+.bay{position:relative;flex:1 1 0;min-height:84px;width:100%}#hPet{position:absolute;left:calc(50% - 150px);bottom:2%;width:84px;height:84px;animation:bob 2.6s ease-in-out infinite}#hPet.locked{filter:brightness(.25)}#hangar[data-tab=orbs] #hPet{left:50%;bottom:auto;top:50%;width:min(190px,24vh);height:min(190px,24vh);margin:calc(min(190px,24vh)/-2)}#hangar[data-tab=orbs] #hShip{opacity:0}#hangar[data-tab=orbs] #hPet{animation:none}
+.panel{width:100%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px 7px;border-radius:10px;background:#0b1024e0;border:2px solid #ffffff26}.tile img{width:58px;height:58px;object-fit:contain}.tile.off img{filter:grayscale(.7) brightness(.6)}.tile.on{border-color:var(--gold);background:#2b2009ee}.tile b{font-size:12.5px;letter-spacing:.04em}.tile em{font-style:normal;font-weight:800;font-size:12px;color:#ffd98a;min-height:15px}.tile .tick{position:absolute;top:5px;right:6px;width:20px;height:20px;line-height:20px;border-radius:50%;background:#4be37a;color:#062611}.gem::before{content:"";display:inline-block;width:14px;height:14px;margin-right:3px;vertical-align:-2px;background:url(/art/icon_gem.png) center/contain}
+.info{margin-top:8px;padding:9px 12px;border-radius:10px;background:#000b;font-size:13.5px;color:#f1e6cd}.info p{margin:0 0 5px;line-height:1.35}.info small{color:#cbbd9c;font-size:12px}.bar{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.5}.bar span{width:84px;color:#cbbd9c}.bar i{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--v),#ffffff24 0)}.mini{display:block;margin-top:6px;min-height:40px;padding:0 16px;border-radius:9px;background:#1f7bff;font-weight:800;font-size:14px}
+#swatches{padding:8px 12px 10px;border-radius:10px;background:#000b}#swatches small{display:block;margin:5px 0 4px;font-size:12px;font-weight:700;color:#e6d3a6}.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{position:relative;width:40px;height:40px;border-radius:50%;border:3px solid #120e26;outline:2px solid #ffffff30}.sw .on{outline:3px solid var(--gold);outline-offset:1px}.sw span{position:absolute;right:-5px;bottom:-5px;font-size:13px}.nm{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 12px;border-radius:10px;background:#000b;font-size:13px;font-weight:700;color:#e6d3a6}.nm input{flex:1;min-width:0;height:40px;padding:0 10px;font:800 16px system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#0b1024;border:1px solid #ffffff33;border-radius:8px}
 .mods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
 .mod{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 9px;border-radius:10px;background:linear-gradient(#5a4312ee,#2b2009ee);border:2px solid #d79a2b}.mod:disabled{border-color:#6a5a38;color:#cbbd9c}.mod:disabled img{opacity:.75}.mod:active:not(:disabled){transform:scale(.95)}
 .mod img{width:52px;height:52px}.mod b{font-size:12.5px}.mod span{font-size:12px;color:#e6d3a6}.mod em{font-style:normal;font-weight:900;font-size:14px;color:#ffd98a}.price::before{content:"";display:inline-block;width:14px;height:14px;margin-right:3px;vertical-align:-2px;background:url(/art/icon_coin.png) center/contain}
-#hShip{flex:1 1 0;min-height:0;max-height:380px;max-width:92%;object-fit:contain;filter:drop-shadow(0 18px 18px #000a)}#hShip.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.09);filter:brightness(1.7)}}
-.tier{display:flex;align-items:center;justify-content:center;gap:8px}.tier img{width:26px;height:26px}#need{min-height:18px;margin:0;font-size:13px;color:#e8dcc0;text-align:center;background:#000a;border-radius:8px;padding:5px 12px}#need:empty{visibility:hidden}
-.evolve #hShip{animation:evolve 1.5s}.evolve::after{animation:flash 1.5s}@keyframes evolve{0%{transform:none}12%{transform:translate(-5px,3px) scale(1.02)}20%{transform:translate(6px,-4px) scale(1.05);filter:brightness(1.6)}30%{transform:translate(-7px,2px) scale(1.09);filter:brightness(2.4)}42%{transform:scale(1.3);filter:brightness(6) blur(5px)}60%{transform:scale(1.18);filter:brightness(2)}100%{transform:none}}@keyframes flash{25%{opacity:.1}42%,48%{opacity:1}75%{opacity:0}}
+#hShip{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px #000a)}#hShip.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.09);filter:brightness(1.7)}}
+.tier{display:flex;align-items:center;justify-content:center;gap:8px}.tier img{width:26px;height:26px}#need{min-height:18px;margin:0;font-size:13px;color:#e8dcc0;text-align:center;background:#000a;border-radius:8px;padding:5px 12px}#need:empty{display:none}
 #end{background:radial-gradient(ellipse at 50% 24%,#7a3410e6,#2a0d06f2 62%);justify-content:center;gap:14px}#end.lost{background:radial-gradient(ellipse at 50% 24%,#26304df0,#080b16f5 62%)}
 .emblem{width:min(300px,78%)}.lost .emblem{filter:grayscale(1) brightness(.7)}
 #endTitle{margin:-6px 0 0;font-size:clamp(36px,11.5vw,56px);font-weight:900;letter-spacing:.03em;background:linear-gradient(#fff,#ffe08a 50%,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent}.lost #endTitle{background-image:linear-gradient(#fff,#93a2c6)}
@@ -67,7 +70,7 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
 .cap{font-size:12px;font-weight:700;color:#e6d3a6}.mods.three{grid-template-columns:repeat(3,1fr)}.mod i,.mod svg{display:block;width:42px;height:42px}.mod.new{background:linear-gradient(#34405fee,#1a2036ee);border-color:#7fa0e0}.mod.new:disabled{border-color:#4a5674}.charge{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;border-radius:10px;background:linear-gradient(#1f4a8aee,#0f2550ee);border:2px solid #5aa6ff}.charge:disabled{border-color:#3a4c70;color:#b9c6e6}.charge i,.charge svg{display:block;width:26px;height:26px}.charge b{font-size:13px;white-space:nowrap}.charge em{font-style:normal;font-weight:900;font-size:13px;color:#ffd98a}
 #fps{position:absolute;left:50%;bottom:calc(var(--low) + 4px);transform:translateX(-50%);font-size:12px;color:#9fb0d8;pointer-events:none}
 @media(max-height:640px){#home h1{margin-top:0;font-size:60px}.big{min-height:48px;font-size:18px}.emblem{width:180px}#end{gap:8px;justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){#homeShip{animation:none}}
+@media(prefers-reduced-motion:reduce){#homeShip,#homePet,#hPet{animation:none}}
 </style>
 </head>
 <body>
@@ -78,7 +81,7 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="row"><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="homeCoins" style="font-style:normal">0</i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="homeGems" style="font-style:normal">0</i></span></div>
    <select id="lang" aria-label="Language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option></select></div>
   <h1>Orbs</h1><p data-t="tag"></p>
-  <img id="homeShip" alt="">
+  <div class="duo"><img id="homeShip" alt=""><img id="homePet" alt=""></div><b id="pilot"></b>
   <div class="stats"><div><small data-t="best"></small><b id="homeBest">0</b></div></div>
   <div class="pickm"><button type="button" id="prevM" aria-label="Previous mission">‹</button><div><b id="missionName"></b><span id="missionStars" class="stars"></span></div><button type="button" id="nextM" aria-label="Next mission">›</button></div>
   <div class="stack"><button class="big" id="playBtn" type="button"><span data-t="play"></span></button>
@@ -87,11 +90,14 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
  </section>
  <section class="screen" id="hangar" hidden>
   <div class="row"><button class="link" id="hBack" type="button">‹ <span data-t="back"></span></button><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="hCoins" style="font-style:normal"></i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="hGems" style="font-style:normal"></i></span></div></div>
-  <div class="mods" id="mods"></div>
-  <small class="cap" data-t="charges"></small><div class="mods three" id="stock"></div>
-  <img id="hShip" alt="">
+  <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="planes" data-t="planes"></button><button type="button" role="tab" data-tab="gear" data-t="gear"></button><button type="button" role="tab" data-tab="style" data-t="style"></button><button type="button" role="tab" data-tab="orbs" data-t="orbs"></button></div>
+  <div class="bay"><img id="hShip" alt=""><img id="hPet" alt=""></div>
+  <div class="panel" id="t_planes"><div class="tiles" id="planes"></div><div class="info" id="planeInfo"></div></div>
+  <div class="panel" id="t_gear" hidden><div class="mods" id="mods"></div><small class="cap" data-t="charges"></small><div class="mods three" id="stock"></div></div>
+  <div class="panel" id="t_style" hidden><div id="swatches"></div><label class="nm"><span data-t="pilotL"></span><input id="pilotName" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></label></div>
+  <div class="panel" id="t_orbs" hidden><div class="tiles" id="orbs"></div><div class="info" id="orbInfo"></div></div>
   <p id="need"></p>
-  <button class="big tier" id="tierBtn" type="button"><span id="tierText"></span><img id="tierGem" src="/art/icon_gem.png" alt=""><span id="tierCost"></span></button>
+  <button class="big tier" id="actBtn" type="button"><span id="actText"></span><img id="actIcon" alt=""><span id="actCost"></span></button>
   <button class="big cool" id="hPlay" type="button" data-t="play"></button>
  </section>
  <section class="screen" id="end" hidden>

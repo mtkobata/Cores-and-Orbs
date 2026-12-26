@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0 — Planes, style and Orbs
+- The hangar has four tabs: planes, upgrades, style and Orbs.
+- Six planes with their own guns, bought with gems. Upgrades carry over to every plane. Ship levels from older saves become planes you own.
+- Style: 11 paints, 7 engine flames, 5 shot colours and a pilot name.
+- Orbs: six companions with their own abilities, ten levels each. Wings at level 5, a crown at level 10. Ember is free.
+
 ## 3.0.0 — Hangar gear, unbroken stages
 - Nothing stops the action any more: no power choices, no wave pauses. Each mission is one flight and is the same every time, so it can be learned.
 - Eight upgrades in the hangar: health, cannon, wing guns, magnet, missiles, laser, shield, mega bomb. Old saves get their spent coins back.

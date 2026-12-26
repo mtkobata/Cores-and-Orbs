@@ -23,3 +23,8 @@ The `anime` folder holds a second set with the same names. The Art button on the
 - `ocean.webp`: 720 wide, 2800 tall. The top edge must continue from the bottom edge, because it loops. Keep it dark, so shots stay the brightest thing on screen.
 - `cloud1.webp` to `cloud3.webp`: transparent, about 420 to 640 wide.
 - Made by `python3 tools/art/ocean.py`. Replace the files with your own drawings under the same names and sizes.
+
+## Planes 4 to 6 and paints
+- `art/anime/ship4.png` (WASP), `ship5.png` (TITAN), `ship6.png` (PHANTOM): 420 x 420, nose up, transparent, like the first three.
+- Paints recolour the main body colour by itself, so a new drawing works with every paint. If its main colour changes, update `hue` for that plane in `SHIPS` in `game.js`.
+- Orbs are drawn in code: see `orb()` in `game.js`.
