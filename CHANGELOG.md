@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0 — A place to fly over
+- The ocean: islands, clouds, shadows under every ship, splashes from wrecks and scorch marks from gunships.
+- Morning, dusk and night, three missions each.
+
 ## 2.6.1 — Trails and restart
 - Missiles leave smoke trails. Restart button in the pause menu.
 

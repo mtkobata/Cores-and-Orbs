@@ -18,3 +18,8 @@ Use PNG with a transparent background, no shadow and no text. Keep each file und
 A boss with a very different shape needs its gun positions changed in game.js (`chest`, `eyes`, `armPos`).
 
 The `anime` folder holds a second set with the same names. The Art button on the home screen switches between them.
+
+## Places (art/world)
+- `ocean.webp`: 720 wide, 2800 tall. The top edge must continue from the bottom edge, because it loops. Keep it dark, so shots stay the brightest thing on screen.
+- `cloud1.webp` to `cloud3.webp`: transparent, about 420 to 640 wide.
+- Made by `python3 tools/art/ocean.py`. Replace the files with your own drawings under the same names and sizes.
