@@ -2,12 +2,12 @@
  "id": "/",
  "name": "Orbs",
  "short_name": "Orbs",
- "description": "A fast arcade dodging game. A KOBS game.",
+ "description": "A fast vertical space shooter. A KOBS game.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#08090c",
- "theme_color": "#08090c",
+ "background_color": "#070a18",
+ "theme_color": "#070a18",
  "categories": [
   "games"
  ],
@@ -28,5 +28,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "orientation": "portrait"
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 — Orbs becomes a vertical space shooter
+- New game: upright full screen, automatic fire, enemy waves, weapon pickups, a giant boss (Octarion) at the end of every mission, and a hangar with four upgrades and three ships. Survival, Campaign and the old bosses are gone; they are in git history up to 1.24.0.
+- The code is now `game.js` plus the screens in `index.html`. Every picture is a separate file in `art/`, with a guide in `art/README.md`. All art was made for this game.
+- Kept: four languages and the shared kobs.uk language cookie, KOBSTATION radio, score sharing, phone install. Old saves are not deleted but are not used. New progress is saved under `orbs_strike`.
+- Not in yet: the online leaderboard. It needs a fresh board, because old Survival scores do not compare.
+- Tests: `?admin=1` shows the frame rate, `?boss=1` goes straight to the boss. Checked with an automatic player in headless Chrome, not on a real phone.
+
 ## 1.24.0 — Online leaderboard and save import
 - Leaderboard for Survival: top 20 today (UTC day) and all time. Open it from the mode screen, the results screen or the TOP PLAYERS card. Players pick a nickname once; after that their best scores are added automatically. They can rename or remove themselves.
 - Each run gets a ticket from the server when it starts. A score is refused if the ticket is missing, already used or too new for the time claimed, or if the score is higher than a run of that length could reach. The game runs in the browser, so this stops easy fakes, not a determined cheat.
