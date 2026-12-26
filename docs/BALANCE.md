@@ -28,3 +28,16 @@ One longer campaign: all 24 missions beaten in 45 runs, never more than five tri
 - The gun has six weapon levels, from 2.6 to 5.6 volleys a second. Lines by level: ship 1 is 1-1-2-2-3-4, ship 2 is 2-2-3-3-4-5, ship 3 is 3-3-4-4-5-6. Every mission starts at level 1.
 - One weapon pickup a wave, so the gun is close to full by the boss.
 - The first power is now earned after about 11 to 15 seconds instead of being given at the start.
+
+## Timed from Thierry's Wing Fighter recording (2.4.1)
+Read by eye from frames 1/20 second apart, scaled to the 540-wide Orbs world, so roughly right rather than exact. It is an edited advert showing one boss fight, not normal early play.
+
+| | Weak ship | Upgraded ship |
+|---|---|---|
+| Shot speed | about 530 | about 505 |
+| Volleys a second | about 2.8 | about 2.7 |
+| Lines | 3 thin | 5 large fireballs |
+
+- Lesson: an upgrade shows as more and bigger shots, not faster ones. The gun now stays at 2.6 to 3.1 volleys a second and 530 to 580 speed. Damage per second at each weapon level is unchanged from 2.4.0.
+- Boss shots move at about 155, close to Orbs' spray from the middle missions on.
+- Replaces the 2.4.0 firing rates listed above (2.6 to 5.6).

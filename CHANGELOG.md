@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.1 — Calmer gun
+- Weapon levels add more and bigger shots instead of faster ones, matching timings taken from the reference recording. Damage is unchanged.
+
 ## 2.4.0 — Slower start
 - The world runs slower, most of all in the first missions. Steering is as quick as before.
 - The first ship starts with one thin, slow line of fire and grows to four rows of fireballs. The second starts with two lines and the third with three.

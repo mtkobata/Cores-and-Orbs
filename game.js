@@ -62,7 +62,7 @@ const TUNE={grow:1.24,cycle:[.9,1.06,1.2,1.5],ramp:[1,1.35,1.75,2.15,2.6,3.05,3.
  // World speed by mission. Slows enemies, shots and bosses, never the player's steering.
  pace:[.66,.7,.74,.78,.8,.82,.84,.86,.88,.9],
  // The gun, by weapon level 1 to 6: volleys a second, damage of a whole volley, shot speed.
- rate:[2.6,3,3.5,4.1,4.8,5.6],volley:[4.4,6,7.8,10,12.6,15.6],speed:[560,600,650,710,780,860]};
+ rate:[2.6,2.7,2.8,2.9,3,3.1],volley:[4.4,6.7,9.8,14.1,20.2,28.2],speed:[530,540,550,560,570,580]};
 // How many lines each ship fires at each weapon level. The first ship starts with a single one.
 const LINES=[[1,1,2,2,3,4],[2,2,3,3,4,5],[3,3,4,4,5,6]],pace=()=>TUNE.pace[Math.min(9,stage-1)];
 const cyc=n=>TUNE.cycle[(n-1)%4],isHard=n=>n%4===0,losses=()=>S.lossAt===stage?S.loss:0,mercy=()=>1-Math.min(TUNE.helpMax,TUNE.help*losses());
