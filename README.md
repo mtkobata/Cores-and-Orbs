@@ -12,6 +12,10 @@ It replaced an earlier dodging game (up to 1.24.0). That version is in the Git h
 - `tools/art/` holds the scripts that made the pictures.
 - `main` goes live by itself on Cloudflare Pages. Work on a branch, which gets its own preview address.
 
+## Before every release
+
+Browsers keep `game.js` for a while. Change the `?v=` after `/game.js` in `index.html` each time `game.js` changes (first 8 characters of its sha256), or returning players get a new page with an old game.
+
 ## Ranking
 
 The ranking lives in the Supabase project `kobs-realms`, in its own private schema `orbs`. The scripts are in `supabase/`. The page only calls the public `orbs_*` functions; the key in `game.js` is the publishable one. If stage scores change a lot, measure the highest honest score again and update `orbs.max_stage_score`. `?admin=1` never sends scores.
