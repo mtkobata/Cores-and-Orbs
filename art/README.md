@@ -28,3 +28,7 @@ The `anime` folder holds a second set with the same names. The Art button on the
 - `art/anime/ship4.png` (WASP), `ship5.png` (TITAN), `ship6.png` (PHANTOM): 420 x 420, nose up, transparent, like the first three.
 - Paints recolour the main body colour by itself, so a new drawing works with every paint. If its main colour changes, update `hue` for that plane in `SHIPS` in `game.js`.
 - Orbs are lights drawn in code: see `orb()` and `orbit()` in `game.js`. The blueprint is made from the plane picture by `wire()`.
+
+## Bosses and places (4.0.0)
+- `art/anime/crab.png` (Crustor), `scorp.png` with `scorppod.png` (Stingrax), `noct.png` with `noctpod.png` (Nocturne). Seen from above, facing down. Made by `tools/art/bosses.py` (run inside `tools/art`). If a new drawing has its guns elsewhere, change `eye`, `chest`, `las` and `pod` for that boss in `BOSS`.
+- `art/world/desert.webp` and `city.webp`: same rules as the ocean, made by `tools/art/places.py`. In the city the river is the calm middle; boats follow it with `river()` in `game.js`, so keep its shape.

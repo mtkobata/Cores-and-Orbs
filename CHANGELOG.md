@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.0 — Twelve stages, three places
+- A map with 12 hand-made stages: Coral Sea, Red Dunes and Neon City.
+- Four difficulties for each stage. All four medals open the next one; Nightmare also needs stage 12 beaten. Harder runs pay more.
+- New bosses: Crustor, Stingrax and Nocturne. Stingrax and Nocturne have gun pods that can be shot off. Some stages end with a gunship squad.
+- New enemies: laser posts, flame posts, tanks.
+- Medals open places: 6 for the dunes, 16 for the city.
+
 ## 3.2.0 — Blueprint upgrades, glowing Orbs
 - Upgrades: a live blueprint of your plane that fills up with the parts you own, one part at a time on a sliding ribbon, tick marks for every step, now-and-next numbers and a small demo of the weapon. Hold the button to keep upgrading.
 - The cannon gains a line of fire every 10 steps (was 15).

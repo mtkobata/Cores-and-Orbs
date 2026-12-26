@@ -1,5 +1,11 @@
 # Balance
 
+## Stages and difficulties (4.0.0)
+- `STAGES` in `game.js` holds the 12 stages as short words, one formation every three seconds. Change a letter and the stage changes. `NEED` is the number of medals each place asks for.
+- `level` = stage + 0, 5, 10 or 14 for the four difficulties. Enemy health grows 25% a level up to 12, then 12%. Hits grow 15% a level up to 12, then 6%.
+- Coins are multiplied by 1, 1.6, 2.2 and 3.
+- Automatic player on Normal: two full campaigns took 14 and 17 tries. Stages 1 to 11 took one or two, stage 12 took three and five.
+
 ## Planes and Orbs (3.1.0)
 - `SHIPS`: damage, fire rate and health multiply the hangar upgrades. Gem prices 0, 40, 70, 100, 140, 190. A first win pays 10 gems plus 2 for each new medal.
 - `PETS` and `ABILITY`: prices 0 to 3200 coins, each level costs 1.45 times the last. `STYLE` holds every colour and price; colours change nothing in play.

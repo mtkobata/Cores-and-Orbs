@@ -42,11 +42,11 @@ In the game since 3.0.0: hangar gear, firepower bar, slow time with charges, kil
 | Radial cannon that cannot aim | spinning cannon | in |
 | Magnetic mine | mine | in |
 | Heavy gunship: weapon, then body | gunship | in |
-| Laser turrets with a warning line | laser post | next |
-| Flamethrower turret, short range | flame post | next |
+| Laser turrets with a warning line | laser post | in (4.0.0) |
+| Flamethrower turret, short range | flame post | in (4.0.0) |
 | Drones that burst into bullets when killed | bomb orb | next |
 | Fast unarmed buggy, needed for 100% | speedboat with coins | next |
-| Walker mini-boss in the middle of a stage | crab walker | with stages |
+| Walker mini-boss in the middle of a stage | Crustor, the crab walker | in (4.0.0) |
 | Railgun pairs, laser fences | late stages only | later |
 
 Stage lessons: each stage introduces one or two new things, moves through two or three settings, places survivors next to danger, and ends with a boss of its own or a mini-boss. Day and night stages alternate. Scenery can be shot for coins.
