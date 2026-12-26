@@ -27,3 +27,26 @@ Sources: shmups.wiki "Boghog's bullet hell shmup 101"; gamedeveloper.com "Findin
 - Added: smoke trails on missiles, restart from the pause menu.
 - Biggest gap with Orbs: the ground. Each stage flies over a place (sea, desert, airfield) with shadows and craters. Orbs only has empty space.
 - Later: small wingmen that fly beside the ship, a practice mode where enemies do not shoot, world ranking, stage and boss music.
+
+## The Sky Force system, and our version of it (26 December 2026)
+Thierry's direction: learn the whole system and make it our own. Rules come from the Sky Force Reloaded wiki (Game Play, Enemies, Stages) and from frames of a full walkthrough. We copy how things work, never names, art, bosses or stage layouts.
+
+In the game since 3.0.0: hangar gear, firepower bar, slow time with charges, kill chain, rescues, four medals, stages that are the same every time.
+
+| Their enemy idea | Ours | Status |
+|---|---|---|
+| Prop planes in groups | orbs, darts | in |
+| Battle tank: gun first, then body | patrol boat | in |
+| Helicopters in threes, homing missiles | helicopters | in |
+| Fixed gun turrets | gun post | in |
+| Radial cannon that cannot aim | spinning cannon | in |
+| Magnetic mine | mine | in |
+| Heavy gunship: weapon, then body | gunship | in |
+| Laser turrets with a warning line | laser post | next |
+| Flamethrower turret, short range | flame post | next |
+| Drones that burst into bullets when killed | bomb orb | next |
+| Fast unarmed buggy, needed for 100% | speedboat with coins | next |
+| Walker mini-boss in the middle of a stage | crab walker | with stages |
+| Railgun pairs, laser fences | late stages only | later |
+
+Stage lessons: each stage introduces one or two new things, moves through two or three settings, places survivors next to danger, and ends with a boss of its own or a mini-boss. Day and night stages alternate. Scenery can be shot for coins.

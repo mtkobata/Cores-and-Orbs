@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.0 — Hangar gear, unbroken stages
+- Nothing stops the action any more: no power choices, no wave pauses. Each mission is one flight and is the same every time, so it can be learned.
+- Eight upgrades in the hangar: health, cannon, wing guns, magnet, missiles, laser, shield, mega bomb. Old saves get their spent coins back.
+- Ten-step firepower bar, filled by pickups during a mission.
+- Lift your finger to slow time and use a laser, shield or bomb charge.
+- Kill chain that multiplies the score, stranded pilots to rescue, four medals a mission.
+- New enemies: patrol boats, gun posts, helicopters with homing missiles, spinning cannons, magnetic mines.
+- Removed: power choices, combos, red and blue guns, the Blast meter, hard missions every fourth.
+
 ## 2.7.0 — A place to fly over
 - The ocean: islands, clouds, shadows under every ship, splashes from wrecks and scorch marks from gunships.
 - Morning, dusk and night, three missions each.

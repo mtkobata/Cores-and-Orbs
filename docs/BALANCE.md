@@ -1,3 +1,15 @@
+# Balance
+
+## Now (3.0.0)
+Everything below this section describes earlier versions and is history. The numbers live in `TUNE` and `GEAR` in `game.js`.
+
+- Main gun: 11.5 damage a second at the start, 5% more per cannon step. The firepower bar adds 17% per step, up to 2.5 times at step 10.
+- Lines of fire: 1 at the start, one more every 3 firepower steps, every 15 cannon steps and for each new ship, up to 6.
+- Volleys a second: 3.6 at the start, up to 8.5.
+- Enemies gain 25% health a mission (`grow`) and hit 15% harder (`hit`). Coins grow 10% a mission.
+- Gear prices rise by 9 to 16% a step.
+- Tested with an automatic player that never buys missiles or charges: two runs of missions 1 to 10 took 13 and 14 tries, at most 3 on one mission. Missions last 105 to 125 seconds with the boss. No person has tested this balance yet.
+
 # How the difficulty works
 
 All the numbers are in `TUNE` near the top of `game.js`. Change them there, then rerun a campaign with an automatic player before releasing.
