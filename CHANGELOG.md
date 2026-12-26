@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.0 — Ranking
+- World ranking: a total (best score on every stage, added up) and one board for each stage and difficulty. Open it from the home screen, the map or the end of a stage.
+- Optional: nothing is sent until the player picks a name. Change name and Remove me are on the ranking screen.
+- The server checks each score against the stage, the difficulty and the time flown. Calm speed does not count.
+- The old Survival scores stay in the database but are not shown.
+
 ## 4.0.0 — Twelve stages, three places
 - A map with 12 hand-made stages: Coral Sea, Red Dunes and Neon City.
 - Four difficulties for each stage. All four medals open the next one; Nightmare also needs stage 12 beaten. Harder runs pay more.

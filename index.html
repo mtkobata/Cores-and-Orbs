@@ -72,6 +72,11 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
 #pauseBtn{position:absolute;right:12px;top:calc(var(--safe) + 8px);width:44px;height:44px;border-radius:10px;background:#0b1024aa;font-size:15px}
 #kit{position:absolute;transform:translate(-50%,-100%);text-align:center;pointer-events:none}#kitHp{display:inline-block;margin-bottom:6px;padding:2px 12px;border-radius:20px;background:#0b1024cc;font-size:17px;font-weight:900;color:#7dffab}#kit>div{display:flex;gap:10px}#kit button{position:relative;width:64px;height:64px;padding:9px;border-radius:50%;pointer-events:auto;touch-action:none;background:#1668e0e6;border:3px solid #9df0ff}#kit button.off{background:#0b1024cc;border-color:#ffffff33}#kit .off i{opacity:.4}#kit i,#kit svg{display:block;width:100%;height:100%}#kit span{position:absolute;right:-5px;bottom:-4px;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#120e26;font-size:14px;font-weight:900}
 #fps{position:absolute;left:50%;bottom:calc(var(--low) + 4px);transform:translateX(-50%);font-size:12px;color:#9fb0d8;pointer-events:none}
+#rank{gap:9px;background:linear-gradient(#0d1a3c,#070a18 60%)}#rank .row b{font-size:19px}#rank .chips{width:100%;margin:0}#rkTabs{grid-template-columns:1fr 1fr}#rkTabs .on{background:linear-gradient(#ffe08a,#f0a020);color:#2a1400}#rkTabs button{font-size:14px}
+#rkStage b{flex:1;text-align:center;font-size:16px!important}#rkStage button{width:48px;height:44px;border-radius:9px;background:#1b2a50;font-size:22px;font-weight:900}
+#rkList{flex:1 1 0;min-height:120px;width:100%;margin:0;padding:0;list-style:none;overflow-y:auto;overscroll-behavior:contain}#rkList li{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-bottom:1px solid #ffffff14;font-weight:700;font-size:15px}#rkList b{width:34px;color:#93a2c6;font-variant-numeric:tabular-nums}#rkList li:nth-child(-n+3) b{color:#ffc23d}#rkList span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rkList i{font-style:normal;font-variant-numeric:tabular-nums}#rkList .me{background:#d8ff3524;border-radius:9px;color:#eaff8f}
+#rkNote{margin:0;min-height:18px;font-size:14px;text-align:center;color:#ffe9c4}#rkForm{width:100%;padding:10px 12px;border-radius:10px;background:#000b}#rkForm p{margin:0 0 7px;font-size:14px}#rkForm small{display:block;margin-top:7px;font-size:12px;line-height:1.35;color:#b9c6e6}#rkForm .nm{margin:0;padding:0;background:none}#rkForm .nm button{height:42px;padding:0 16px;border-radius:9px;font-weight:900;color:#2a1400;background:linear-gradient(#ffe08a,#f0a020)}#rkForm button:disabled{opacity:.5}
+#endRank{min-height:44px;padding:0 16px;border-radius:10px;background:#0006;border:1px solid #ffc23d66;font-weight:800;font-size:14px;color:#ffe08a}
 @media(max-height:640px){#home h1{margin-top:0;font-size:60px}.big{min-height:48px;font-size:18px}.emblem{width:180px}#end{gap:8px;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){#homeShip{animation:none}}
 </style>
@@ -89,10 +94,10 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="next"><b id="missionName"></b><span id="missionStars"></span></div>
   <div class="stack"><button class="big" id="playBtn" type="button"><span data-t="play"></span></button>
   <button class="big cool" id="hangarBtn" type="button"><span data-t="hangar"></span><i class="dot" id="hangarDot" hidden></i></button></div>
-  <div class="foot"><button class="link" id="radioBtn" type="button"><i id="radioIcon" style="font-style:normal">▶</i><span id="radioText" data-t="radio"></span></button><button class="link" id="soundBtn" type="button"></button></div>
+  <div class="foot"><button class="link" id="rankBtn" type="button">🏆 <span data-t="ranking"></span></button><button class="link" id="radioBtn" type="button"><i id="radioIcon" style="font-style:normal">▶</i><span id="radioText" data-t="radio"></span></button><button class="link" id="soundBtn" type="button"></button></div>
  </section>
  <section class="screen" id="map" hidden>
-  <div class="row"><button class="link" id="mBack" type="button">‹ <span data-t="back"></span></button><div class="purse"><span><b style="color:#ffc23d">★</b><i id="mMedals" style="font-style:normal"></i></span><span><img src="/art/icon_coin.png" alt="Coins"><i id="mCoins" style="font-style:normal"></i></span></div></div>
+  <div class="row"><button class="link" id="mBack" type="button">‹ <span data-t="back"></span></button><button class="link" id="mRank" type="button" style="margin-left:auto">🏆</button><div class="purse"><span><b style="color:#ffc23d">★</b><i id="mMedals" style="font-style:normal"></i></span><span><img src="/art/icon_coin.png" alt="Coins"><i id="mCoins" style="font-style:normal"></i></span></div></div>
   <div id="mapScroll"><div id="mapIn"></div></div>
   <div class="info" id="sheet"></div>
   <div class="two"><button class="big cool" id="mHangar" type="button" data-t="hangar"></button><button class="big" id="startBtn" type="button" data-t="start"></button></div>
@@ -116,8 +121,18 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="scoreline"><span data-t="score"></span><b id="endScore"></b></div>
   <div class="sep" data-t="reward"></div><div class="prizes" id="rewards"></div>
   <p id="endTip"></p>
+  <button id="endRank" type="button"></button>
   <div class="stack"><button class="big" id="endNext" type="button"></button><button class="big cool" id="endHangar" type="button" data-t="hangar"></button></div>
   <div class="foot"><button class="link" id="shareBtn" type="button"></button><button class="link" id="endHome" type="button" data-t="back"></button></div>
+ </section>
+ <section class="screen" id="rank" hidden>
+  <div class="row"><button class="link" id="rkBack" type="button">‹ <span data-t="back"></span></button><b data-t="ranking"></b><span style="width:70px"></span></div>
+  <div class="chips" id="rkTabs"><button type="button" data-t="rkAll"></button><button type="button" data-t="rkOne"></button></div>
+  <div class="row" id="rkStage"><button type="button" id="rkPrev" aria-label="Previous stage">‹</button><b id="rkName"></b><button type="button" id="rkNext" aria-label="Next stage">›</button></div>
+  <div class="chips" id="rkDiff"></div>
+  <ol id="rkList"></ol><p id="rkNote" role="status"></p>
+  <form id="rkForm" hidden><p id="rkAsk"></p><div class="nm"><input id="rkInput" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><button type="submit" id="rkSave" data-t="rkSave"></button></div><small data-t="rkSafe"></small></form>
+  <div class="foot" id="rkMine"><button class="link" id="rkRename" type="button" data-t="rkRename"></button><button class="link" id="rkRemove" type="button" data-t="rkRemove"></button></div>
  </section>
  <section class="screen" id="pause" hidden><h2 data-t="paused"></h2><button class="big" id="resumeBtn" type="button" data-t="resume"></button><button class="big cool" id="againBtn" type="button" data-t="again"></button><button class="big cool" id="speedBtn" type="button"></button><button class="big cool" id="quitBtn" type="button" data-t="quit"></button></section>
 </main>
