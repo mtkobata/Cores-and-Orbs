@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — Difficulty rebuilt
+- Fixed a wall around mission 8: enemy health multiplied for ever while upgrades only added up and then stopped. Both now grow by a percentage.
+- Missions run in groups of four. Every fourth is a HARD MISSION with double gems, followed by an easier one.
+- Waves rise and fall, and a repair or weapon pickup drops before every boss.
+- Losing the same mission makes the next try slightly easier, and gives a second free power after two losses.
+- Armour matters more: later missions hit harder. Upgrade limits are now 6, 14 and 60 levels by ship.
+- Every number is in `TUNE`, explained in `docs/BALANCE.md`.
+
 ## 2.1.0 — Level-ups, waves and medals
 - Pick one of three powers at the start of a mission and on every level: laser beam, homing missiles, shockwave, energy wall, helper drones, rapid fire. Four levels each, and the fourth is a new form. Powers last for one mission.
 - Missions are made of numbered waves with a kill counter. Damage numbers and critical hits. Beating a third of the boss's health also gives a level.
