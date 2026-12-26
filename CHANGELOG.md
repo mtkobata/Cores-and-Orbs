@@ -1,5 +1,97 @@
 # Changelog
 
+## 4.0.0 — Twelve stages, three places
+- A map with 12 hand-made stages: Coral Sea, Red Dunes and Neon City.
+- Four difficulties for each stage. All four medals open the next one; Nightmare also needs stage 12 beaten. Harder runs pay more.
+- New bosses: Crustor, Stingrax and Nocturne. Stingrax and Nocturne have gun pods that can be shot off. Some stages end with a gunship squad.
+- New enemies: laser posts, flame posts, tanks.
+- Medals open places: 6 for the dunes, 16 for the city.
+
+## 3.2.0 — Blueprint upgrades, glowing Orbs
+- Upgrades: a live blueprint of your plane that fills up with the parts you own, one part at a time on a sliding ribbon, tick marks for every step, now-and-next numbers and a small demo of the weapon. Hold the button to keep upgrading.
+- The cannon gains a line of fire every 10 steps (was 15).
+- Orbs are lights that circle the plane: a second light at level 5, a third at level 10. New names: Ember, Midas, Aegis, Vita, Frost, Volt.
+
+## 3.1.0 — Planes, style and Orbs
+- The hangar has four tabs: planes, upgrades, style and Orbs.
+- Six planes with their own guns, bought with gems. Upgrades carry over to every plane. Ship levels from older saves become planes you own.
+- Style: 11 paints, 7 engine flames, 5 shot colours and a pilot name.
+- Orbs: six companions with their own abilities, ten levels each. Wings at level 5, a crown at level 10. Ember is free.
+
+## 3.0.0 — Hangar gear, unbroken stages
+- Nothing stops the action any more: no power choices, no wave pauses. Each mission is one flight and is the same every time, so it can be learned.
+- Eight upgrades in the hangar: health, cannon, wing guns, magnet, missiles, laser, shield, mega bomb. Old saves get their spent coins back.
+- Ten-step firepower bar, filled by pickups during a mission.
+- Lift your finger to slow time and use a laser, shield or bomb charge.
+- Kill chain that multiplies the score, stranded pilots to rescue, four medals a mission.
+- New enemies: patrol boats, gun posts, helicopters with homing missiles, spinning cannons, magnetic mines.
+- Removed: power choices, combos, red and blue guns, the Blast meter, hard missions every fourth.
+
+## 2.7.0 — A place to fly over
+- The ocean: islands, clouds, shadows under every ship, splashes from wrecks and scorch marks from gunships.
+- Morning, dusk and night, three missions each.
+
+## 2.6.1 — Trails and restart
+- Missiles leave smoke trails. Restart button in the pause menu.
+
+## 2.6.0 — Red or blue
+- Gun pickups float and change colour. Red is a wide shot, blue is a piercing laser shot. Match your colour to level up.
+- Faster enemies, and the last few of each wave panic.
+- Gunships lose their guns before they die. Small enemies can fall as burning wrecks.
+- Finish a mission with Blast ready for 20% more coins.
+
+## 2.5.2 — Faster enemies
+- Enemies fly in, weave and dive 45% faster. Their shots and the boss are unchanged.
+
+## 2.5.1 — Middle speed
+- Faster than 2.5.0, slower than 2.3.0: enemies, gun and breaks between waves.
+- New Speed setting in the pause menu: Calm, Normal or Fast.
+
+## 2.5.0 — Room to breathe
+- Smaller waves, and more of them. Clear one, see CLEAR, take a breath.
+- Power choices open only between waves or during the boss, never in the middle of a wave.
+- The first wave of missions 1 to 3 does not shoot.
+
+## 2.4.1 — Calmer gun
+- Weapon levels add more and bigger shots instead of faster ones, matching timings taken from the reference recording. Damage is unchanged.
+
+## 2.4.0 — Slower start
+- The world runs slower, most of all in the first missions. Steering is as quick as before.
+- The first ship starts with one thin, slow line of fire and grows to four rows of fireballs. The second starts with two lines and the third with three.
+- One weapon pickup per wave. The first power choice is earned after about 11 to 15 seconds.
+
+## 2.3.0 — Blast, combos and harder hits
+- New Blast button (space on a keyboard). It fills as you fight and clears the screen.
+- Three power combos, a limit of four powers a mission, and one free swap of choices.
+- Power choices are spread out properly: they used to come 3 seconds apart early on and up to 27 seconds apart at the boss.
+- Shooting feels heavier: muzzle flash, recoil, knockback, debris, bigger explosions, short freezes on big hits.
+- Less shake and flash for people whose device asks for reduced motion.
+- Hard missions are a little harder to make up for the Blast.
+
+## 2.2.0 — Difficulty rebuilt
+- Fixed a wall around mission 8: enemy health multiplied for ever while upgrades only added up and then stopped. Both now grow by a percentage.
+- Missions run in groups of four. Every fourth is a HARD MISSION with double gems, followed by an easier one.
+- Waves rise and fall, and a repair or weapon pickup drops before every boss.
+- Losing the same mission makes the next try slightly easier, and gives a second free power after two losses.
+- Armour matters more: later missions hit harder. Upgrade limits are now 6, 14 and 60 levels by ship.
+- Every number is in `TUNE`, explained in `docs/BALANCE.md`.
+
+## 2.1.0 — Level-ups, waves and medals
+- Pick one of three powers at the start of a mission and on every level: laser beam, homing missiles, shockwave, energy wall, helper drones, rapid fire. Four levels each, and the fourth is a new form. Powers last for one mission.
+- Missions are made of numbered waves with a kill counter. Damage numbers and critical hits. Beating a third of the boss's health also gives a level.
+- Three medals per mission (boss, 95% destroyed, hit twice or less) and earlier missions can be replayed. New medals pay 2 gems each.
+- Enemy shots recoloured so they never look like the player's fire. A hit clears nearby shots.
+- Anime is the main art style. The metal set is still there with `?art=metal`.
+- Reasons and sources in `docs/DESIGN_NOTES.md`. Balance checked with an automatic player, not by a person.
+
+## 2.0.0 — Orbs becomes a vertical space shooter
+- New game: upright full screen, automatic fire, enemy waves, weapon pickups, a giant boss (Octarion) at the end of every mission, and a hangar with four upgrades and three ships. Survival, Campaign and the old bosses are gone; they are in git history up to 1.24.0.
+- The code is now `game.js` plus the screens in `index.html`. Every picture is a separate file in `art/`, with a guide in `art/README.md`. All art was made for this game.
+- Kept: four languages and the shared kobs.uk language cookie, KOBSTATION radio, score sharing, phone install. Old saves are not deleted but are not used. New progress is saved under `orbs_strike`.
+- Two looks while the style is being decided: 3D metal (`art/`) and anime (`art/anime/`, same file names). Switch with the Art button on the home screen or `?art=anime`. Both are made from the Blender scripts in `tools/art/`.
+- Not in yet: the online leaderboard. It needs a fresh board, because old Survival scores do not compare.
+- Tests: `?admin=1` shows the frame rate, `?boss=1` goes straight to the boss. Checked with an automatic player in headless Chrome, not on a real phone.
+
 ## 1.24.0 — Online leaderboard and save import
 - Leaderboard for Survival: top 20 today (UTC day) and all time. Open it from the mode screen, the results screen or the TOP PLAYERS card. Players pick a nickname once; after that their best scores are added automatically. They can rename or remove themselves.
 - Each run gets a ticket from the server when it starts. A score is refused if the ticket is missing, already used or too new for the time claimed, or if the score is higher than a run of that length could reach. The game runs in the browser, so this stops easy fakes, not a determined cheat.
