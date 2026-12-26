@@ -1,0 +1,18 @@
+# Swapping the pictures
+
+Every picture in the game is one file in this folder. To use your own, save it with the same name and upload it over the old one. The game keeps its shape and sets the size on screen itself.
+
+Use PNG with a transparent background, no shadow and no text. Keep each file under about 300 KB so phones load it quickly.
+
+| File | What it is | Suggested size | Direction |
+|---|---|---|---|
+| ship1.png, ship2.png, ship3.png | Your ship, first to best | 420 x 420 | From above, nose pointing UP, centred, filling most of the square |
+| enemy1.png | Small drone | 200 x 200 | From above, centred |
+| enemy2.png | Diving fighter | 240 x 240 | From above, nose pointing DOWN |
+| enemy3.png | Heavy gunship | 340 x 300 | From above, guns pointing DOWN |
+| boss.png | Boss body, no arms | 860 x 760 | Facing the player. Eyes near (360,405) and (500,405). Main cannon near (430,508). Side guns near (322,515) and (538,515) |
+| bossarm.png | The boss's RIGHT-hand arm (the game mirrors it) | 360 x 420 | Shoulder near (45,110), glowing orb near (255,300) |
+| icon_*.png | Coins, gems and upgrade parts | 150 x 150 | Centred |
+| hangar.jpg | Hangar background | 540 x 960 | Upright, no transparency |
+
+A boss with a very different shape needs its gun positions changed in game.js (`chest`, `eyes`, `armPos`).
