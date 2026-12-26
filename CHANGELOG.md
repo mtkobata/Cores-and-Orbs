@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.0 — Slower start
+- The world runs slower, most of all in the first missions. Steering is as quick as before.
+- The first ship starts with one thin, slow line of fire and grows to four rows of fireballs. The second starts with two lines and the third with three.
+- One weapon pickup per wave. The first power choice is earned after about 11 to 15 seconds.
+
 ## 2.3.0 — Blast, combos and harder hits
 - New Blast button (space on a keyboard). It fills as you fight and clears the screen.
 - Three power combos, a limit of four powers a mission, and one free swap of choices.

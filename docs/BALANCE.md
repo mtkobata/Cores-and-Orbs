@@ -21,3 +21,10 @@ One longer campaign: all 24 missions beaten in 45 runs, never more than five tri
 - **Hits:** muzzle flash, small recoil, enemies pushed back, debris, bigger explosions (one in ten extra big), and a freeze of 45 to 70 thousandths of a second on big moments only.
 - **Critical hits:** 12% chance, double damage.
 - Campaign check, casual automatic player: three runs of eight missions took 10, 11 and 8 tries. One run of sixteen took 27, at most five on one mission.
+
+## Slower and smaller at the start (2.4.0), from Thierry's playtest
+- He found everything too fast and wanted shooting to start very slow, with some ships firing a single line until they progress. This outranks the research notes above.
+- `TUNE.pace` slows the world (66% speed in mission 1, 90% by mission 10). It never slows the player's steering.
+- The gun has six weapon levels, from 2.6 to 5.6 volleys a second. Lines by level: ship 1 is 1-1-2-2-3-4, ship 2 is 2-2-3-3-4-5, ship 3 is 3-3-4-4-5-6. Every mission starts at level 1.
+- One weapon pickup a wave, so the gun is close to full by the boss.
+- The first power is now earned after about 11 to 15 seconds instead of being given at the start.
