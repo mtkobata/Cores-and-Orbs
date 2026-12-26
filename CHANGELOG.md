@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 — Blast, combos and harder hits
+- New Blast button (space on a keyboard). It fills as you fight and clears the screen.
+- Three power combos, a limit of four powers a mission, and one free swap of choices.
+- Power choices are spread out properly: they used to come 3 seconds apart early on and up to 27 seconds apart at the boss.
+- Shooting feels heavier: muzzle flash, recoil, knockback, debris, bigger explosions, short freezes on big hits.
+- Less shake and flash for people whose device asks for reduced motion.
+- Hard missions are a little harder to make up for the Blast.
+
 ## 2.2.0 — Difficulty rebuilt
 - Fixed a wall around mission 8: enemy health multiplied for ever while upgrades only added up and then stopped. Both now grow by a percentage.
 - Missions run in groups of four. Every fourth is a HARD MISSION with double gems, followed by an easier one.

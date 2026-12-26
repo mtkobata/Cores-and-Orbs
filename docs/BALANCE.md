@@ -12,3 +12,12 @@ All the numbers are in `TUNE` near the top of `game.js`. Change them there, then
 ## Checked on 26 December 2026
 Automatic "casual" player (reacts in about a third of a second, never sees a third of the shots), starting from nothing and spending as it goes, six campaigns of eight missions: missions 1 to 3 and 5 to 6 always won first time, mission 4 lost once, mission 7 lost once, mission 8 took two or three tries. No person has tested it yet.
 One longer campaign: all 24 missions beaten in 45 runs, never more than five tries on one mission.
+
+## Shooting, powers and timing (2.3.0)
+- **Choices:** the first after one second, then gaps that stretch from about 8 to 14 seconds. About 6 to 9 a mission. A level earned too early waits. During the boss, a choice is earned at 75%, 50% and 25% health.
+- **Four powers a mission,** so a final form is realistic. One free swap of the three options.
+- **Combos** when both are at level 2: laser + drones (drones fire lasers), missiles + shockwave (each shockwave launches missiles), wall + rapid fire (shots through the wall become fireballs).
+- **Blast:** the way out of trouble. Fills from kills, boss damage and being hit. Clears every shot, gives 1.6 seconds of safety, hits everything.
+- **Hits:** muzzle flash, small recoil, enemies pushed back, debris, bigger explosions (one in ten extra big), and a freeze of 45 to 70 thousandths of a second on big moments only.
+- **Critical hits:** 12% chance, double damage.
+- Campaign check, casual automatic player: three runs of eight missions took 10, 11 and 8 tries. One run of sixteen took 27, at most five on one mission.
