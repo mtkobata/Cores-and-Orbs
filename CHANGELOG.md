@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0 — Red or blue
+- Gun pickups float and change colour. Red is a wide shot, blue is a piercing laser shot. Match your colour to level up.
+- Faster enemies, and the last few of each wave panic.
+- Gunships lose their guns before they die. Small enemies can fall as burning wrecks.
+- Finish a mission with Blast ready for 20% more coins.
+
 ## 2.5.2 — Faster enemies
 - Enemies fly in, weave and dive 45% faster. Their shots and the boss are unchanged.
 

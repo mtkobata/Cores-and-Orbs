@@ -69,3 +69,15 @@ What Orbs took from them
 
 ## Faster enemies (2.5.2), asked for by Thierry
 - `TUNE.mob` 1.45 multiplies how fast enemies fly, weave and dive. Their shots, the boss and the player's gun are not affected. The kamikaze's last plunge is 330 instead of 390 before the multiplier, so it stays dodgeable.
+
+## Lessons from Raiden DX (2.6.0)
+Timed by eye from Thierry's recording of the first 43 seconds of stage 1, scaled to the 540-wide Orbs world: planes about 365, player shots about 860 at about 10 a second in short bursts of about four, one to three planes at a time, first gun pickup at about 18 s, which floats and changes colour.
+
+- Gun pickups float for 11 s and change between red and blue every 2.4 s. Same colour as the gun: one level up. Other colour: the gun changes and keeps its level, but the first pickups (up to level 3) always add a level.
+- Red spreads wide. Blue fires narrow bolts that pass through small enemies.
+- `TUNE.mob` 1.8 (was 1.45). The last three or fewer enemies of a wave go `TUNE.panic` 1.4 faster, with a quickening beat.
+- Gunships lose their guns below 45% health, stop shooting and drift down smoking.
+- Nearly half of the small enemies fall as burning wrecks. Wrecks are only for show and cannot hurt.
+- Finishing with Blast ready pays `TUNE.saved` 1.2 times the coins.
+- Boss health 1750 (first boss 2900), down from 1900 and 3600, because players no longer always pick the best gun upgrade.
+- Our own drawings and names; nothing copied from Raiden.
