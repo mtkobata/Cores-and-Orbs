@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 — Level-ups, waves and medals
+- Pick one of three powers at the start of a mission and on every level: laser beam, homing missiles, shockwave, energy wall, helper drones, rapid fire. Four levels each, and the fourth is a new form. Powers last for one mission.
+- Missions are made of numbered waves with a kill counter. Damage numbers and critical hits. Beating a third of the boss's health also gives a level.
+- Three medals per mission (boss, 95% destroyed, hit twice or less) and earlier missions can be replayed. New medals pay 2 gems each.
+- Enemy shots recoloured so they never look like the player's fire. A hit clears nearby shots.
+- Anime is the main art style. The metal set is still there with `?art=metal`.
+- Reasons and sources in `docs/DESIGN_NOTES.md`. Balance checked with an automatic player, not by a person.
+
 ## 2.0.0 — Orbs becomes a vertical space shooter
 - New game: upright full screen, automatic fire, enemy waves, weapon pickups, a giant boss (Octarion) at the end of every mission, and a hangar with four upgrades and three ships. Survival, Campaign and the old bosses are gone; they are in git history up to 1.24.0.
 - The code is now `game.js` plus the screens in `index.html`. Every picture is a separate file in `art/`, with a guide in `art/README.md`. All art was made for this game.
