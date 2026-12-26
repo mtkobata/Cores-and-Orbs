@@ -73,7 +73,7 @@ function killFoe(f){f.dead=true;kills++;score+=f.pts*stage;boom(f.x,f.y,f.w*1.15
 function hurt(d,x,y){if(P.safe>0||state!=='play')return;P.hp-=d;P.safe=1.1;shake=Math.max(shake,.45);boom(P.x,P.y,50);sfx('hurt');if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}if(P.power>1&&Math.random()<.5)P.power--;if(P.hp<=0){P.hp=0;lose()}}
 /* ---------- boss: Octarion ---------- */
 const BW=372,BK=BW/860;
-function spawnBoss(){boss={x:W/2,y:-190,hp:2900*Math.pow(1.6,stage-1),flash:0,mode:'enter',c:0,n:0,emit:0,ang:0,arm:0,lasers:null,beam:null,dead:0,tx:W/2};boss.max=boss.hp;boss.home=200+top0}
+function spawnBoss(){boss={x:W/2,y:-190,hp:stage===1?1900:2900*Math.pow(1.6,stage-1),flash:0,mode:'enter',c:0,n:0,emit:0,ang:0,arm:0,lasers:null,beam:null,dead:0,tx:W/2};boss.max=boss.hp;boss.home=200+top0}
 const chest=()=>[boss.x,boss.y+54],eyes=()=>[[boss.x-30,boss.y+11],[boss.x+30,boss.y+11]];
 function armPos(s){const a=armRot(s),dx=88,dy=80;return[boss.x+s*(122+dx*Math.cos(a)-dy*Math.sin(a)),boss.y+4+dx*Math.sin(a)+dy*Math.cos(a)]}
 const armRot=s=>Math.sin(time*1.7+(s>0?0:1.3))*.16+(boss.arm||0)*.25;
@@ -81,7 +81,7 @@ const PLAN=[['spray','lasers','fans'],['lasers','spray','beam','fans'],['blooms'
 function bossTick(dt){const b=boss;b.flash=Math.max(0,b.flash-dt*5);b.c-=dt;b.emit-=dt;b.arm=Math.max(0,b.arm-dt*3);
  if(b.dead>0){b.dead-=dt;b.emit2=(b.emit2||0)-dt;b.y+=dt*10;if(b.emit2<=0){b.emit2=.09;boom(b.x+rnd(-150,150),b.y+rnd(-120,120),rnd(60,130),Math.random()<.5);sfx('boom');shake=Math.max(shake,.3)}
   if(b.dead<=0){white=1;shake=.9;sfx('big');for(let i=0;i<9;i++)boom(b.x+rnd(-130,130),b.y+rnd(-110,110),rnd(120,220),i%2);for(let i=0;i<26;i++)drop(i<5?'gem':'coin',b.x+rnd(-110,110),b.y+rnd(-60,60));score+=5000*stage;kills++;boss=null;state='won';t=0}return}
- const ph=b.hp>b.max*.66?0:b.hp>b.max*.33?1:2,sp=1+Math.min(.5,(stage-1)*.06)+ph*.08;
+ const ph=b.hp>b.max*.66?0:b.hp>b.max*.33?1:2,sp=(stage===1?.85:1)+Math.min(.5,(stage-1)*.06)+ph*.08;
  if(b.mode==='enter'){b.y+=(b.home-b.y)*Math.min(1,dt*1.9);if(b.home-b.y<4){b.mode='rest';b.c=.5}return}
  if(!b.beam||b.beam.on<=0){b.x+=clamp(b.tx-b.x,-1,1)*Math.min(Math.abs(b.tx-b.x),dt*(b.mode==='rest'?90:46));if(Math.abs(b.tx-b.x)<3)b.tx=rnd(170,W-170)}b.y=b.home+Math.sin(time*1.3)*9;
  if(b.mode==='rest'){if(b.c<=0){const list=PLAN[ph];b.mode=list[b.n++%list.length];b.emit=0;b.ang=rnd(0,TAU);b.shots=0;
