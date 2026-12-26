@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1 — Middle speed
+- Faster than 2.5.0, slower than 2.3.0: enemies, gun and breaks between waves.
+- New Speed setting in the pause menu: Calm, Normal or Fast.
+
 ## 2.5.0 — Room to breathe
 - Smaller waves, and more of them. Clear one, see CLEAR, take a breath.
 - Power choices open only between waves or during the boss, never in the middle of a wave.

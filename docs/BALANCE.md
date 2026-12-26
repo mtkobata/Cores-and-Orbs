@@ -60,3 +60,9 @@ What Orbs took from them
 - First choice at about 21 to 29 s (was 11 to 15 s). `TUNE.need` and `TUNE.pickGap` set this.
 - In missions 1 to 3 the opening wave does not shoot.
 - Orbs missions stay near 80 to 140 s on purpose: short sessions on a phone.
+
+## Middle ground (2.5.1), after "too fast" (before 2.4.0) and "too slow" (2.5.0)
+- `TUNE.pace` 80% in mission 1 up to 100% by mission 9 (was 66% to 90%).
+- Gun 3.4 to 3.9 volleys a second, shot speed 640 to 690, still nearly flat. Damage per second unchanged.
+- Break after a wave .8 (was 1.5), groups arrive 1.4 apart (was 1.75). First choice at about 18 to 25 s.
+- Pause menu has Speed: Calm 85%, Normal, Fast 115%, saved as `orbs_speed`. If Thierry settles on one, move it into `TUNE.pace`. Reset it to Normal for any ranked mode.
