@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.2.0 — Free crate
+- A free crate every three hours: always coins, 30% of the time gems too, 25% a charge. An average crate pays less than half of a won stage.
+- A shop screen (home screen and the + in the hangar). The coin doubler and gem packs are only announced there. Nothing is for sale and no payment code exists.
+
 ## 4.1.0 — Ranking
 - World ranking: a total (best score on every stage, added up) and one board for each stage and difficulty. Open it from the home screen, the map or the end of a stage.
 - Optional: nothing is sent until the player picks a name. Change name and Remove me are on the ranking screen.

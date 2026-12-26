@@ -446,7 +446,7 @@ function map(){chosen=0;if(!sel||sel>12)sel=target();while(sel>1&&!unlocked(sel)
 /* ---------- screens ---------- */
 function show(id){for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;$('pauseBtn').hidden=!!id||state!=='play';$('fps').hidden=!ADMIN}
 function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);$('lang').value=lang;kitKey='';$('soundBtn').textContent=T('sound')+': '+T(sound?'on':'off');home(true)}
-function home(quiet){{const m=target(),b=M[m]||0;$('missionName').textContent=T('mission')+' '+m+' · '+T('n'+m);$('missionStars').textContent='★ '+medals()+' / 192'}$('homeBest').textContent=N(S.best);$('homeCoins').textContent=N(S.coins);$('homeGems').textContent=N(S.gems);$('pilot').textContent=X.name||plane().name;$('hangarDot').hidden=!canBuy();if(!quiet){state='menu';P=null;boss=null;show('home')}}
+function home(quiet){{const m=target(),b=M[m]||0;$('missionName').textContent=T('mission')+' '+m+' · '+T('n'+m);$('missionStars').textContent='★ '+medals()+' / 192'}$('homeBest').textContent=N(S.best);$('homeCoins').textContent=N(S.coins);$('homeGems').textContent=N(S.gems);$('pilot').textContent=X.name||plane().name;$('hangarDot').hidden=!canBuy();if(!quiet){state='menu';P=null;boss=null;show('home');crateTick()}}
 const MODS=Object.keys(GEAR),capOf=m=>GEAR[m].max,cost=m=>S[m]?Math.round(GEAR[m].base*Math.pow(GEAR[m].up,S[m]-1)/5)*5:GEAR[m].unlock;
 const canBuy=()=>SHIPS.some((q,i)=>i&&!X.ships.includes(i)&&S.gems>=q.cost)||MODS.some(m=>S[m]<capOf(m)&&S.coins>=cost(m));
 let tab='planes',view=0,look={},seen='';
@@ -553,6 +553,34 @@ const tap=(id,fn)=>$(id).addEventListener('click',()=>{wake();sfx('tap');fn()});
 const speedLabel=()=>$('speedBtn').textContent=T('speed')+': '+T('spd'+spd);speedLabel();$('speedBtn').onclick=()=>{spd=(spd+1)%3;put('orbs_speed',spd);speedLabel();sfx('tap')};
 for(const k in STOCK){const b=$('k_'+k);b.firstElementChild.innerHTML=ICON[k];b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wake();if(use(k))kitKey=''})}tap('playBtn',()=>{sel=target();selD=0;map()});tap('mBack',()=>home());tap('mHangar',()=>{view=0;look={};seen='';hangar()});tap('startBtn',()=>{if(unlocked(sel,selD))begin(sel,selD)});{const b=$('actBtn'),stop=()=>{clearTimeout(holdT);holdT=0;setTimeout(()=>{heldFor=0},80)};b.addEventListener('pointerdown',()=>{heldFor=0;if(!holdable)return;const go=()=>{if(b.disabled||!holdable||!b.onclick||$('hangar').hidden){holdT=0;return}heldFor=0;b.onclick();heldFor=1;holdT=setTimeout(go,110)};holdT=setTimeout(go,420)});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,stop);b.addEventListener('contextmenu',e=>e.preventDefault())}
 for(const b of $('tabs').children)b.onclick=()=>{tab=b.dataset.tab;view=0;look={};seen='';wake();sfx('tap');hangar()};$('pilotName').value=X.name;$('pilotName').oninput=e=>{X.name=e.target.value.replace(/[<>]/g,'').slice(0,12).toUpperCase();save()};tap('hangarBtn',()=>{view=0;look={};seen='';hangar()});tap('hBack',()=>home());tap('hPlay',()=>map());tap('endNext',()=>lastWon?map():begin(stage,diff));tap('endHangar',hangar);tap('endHome',()=>home());tap('pauseBtn',pause);tap('resumeBtn',resume);tap('againBtn',()=>{paused=false;S.coins+=Math.round(coinsRun);save();begin(stage,diff)});tap('quitBtn',()=>{paused=false;S.coins+=Math.round(coinsRun);save();home(true);state='menu';P=null;boss=null;map()});
+/* ---------- shop ---------- */
+/* A free crate every three hours. Nothing is for sale: the rest of the screen only says what is planned. */
+add('shop','Shop','Loja','Tienda','Boutique');
+add('crate','Free crate','Caixa grátis','Caja gratis','Caisse gratuite');
+add('crateD','Coins every time. Sometimes gems or a charge too.','Moedas sempre. Às vezes também gemas ou uma carga.','Siempre monedas. A veces también gemas o una carga.','Toujours des pièces. Parfois aussi des gemmes ou une charge.');
+add('crateGo','Open','Abrir','Abrir','Ouvrir');
+add('crateFree','FREE','GRÁTIS','GRATIS','GRATUIT');
+add('crateIn','Next in {0}','Próxima em {0}','Próxima en {0}','Prochaine dans {0}');
+add('soonT','COMING LATER','EM BREVE','MÁS ADELANTE','PLUS TARD');
+add('soon','Coming soon','Em breve','Muy pronto','Bientôt');
+add('doubler','Coin doubler','Dobro de moedas','Monedas dobles','Pièces doublées');
+add('doublerD','Every coin counts twice, for good.','Cada moeda vale por duas, para sempre.','Cada moneda vale por dos, para siempre.','Chaque pièce compte double, pour toujours.');
+add('packs','Gem packs','Pacotes de gemas','Paquetes de gemas','Packs de gemmes');
+add('packsD','Gems for new planes. You can always earn them by flying.','Gemas para novos aviões. Voando, você sempre pode ganhá-las.','Gemas para nuevos aviones. Volando siempre puedes ganarlas.','Des gemmes pour de nouveaux avions. Tu peux toujours en gagner en volant.');
+const CRATE_MS=3*3600e3;let shFrom='home';
+// Milliseconds until the next crate. A clock that was set back never makes the wait longer than three hours.
+const crateWait=()=>{const at=Number(get('orbs_crate'))||0,now=Date.now();if(at>now){put('orbs_crate',now);return CRATE_MS}return Math.max(0,at+CRATE_MS-now)};
+const clock=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function crateTick(){if(!$('home').hidden){const w=crateWait();$('crateBtn').classList.toggle('ready',!w);$('crateSmall').textContent=w?clock(w):T('crateFree');$('crateBtn').setAttribute('aria-label',T('crate')+' '+(w?T('crateIn',clock(w)):T('crateGo')))}
+ if(!$('shop').hidden){const w=crateWait(),b=$('crateOpen');b.disabled=w>0;b.textContent=w?T('crateIn',clock(w)):T('crateGo')}}
+function shop(from){if(from)shFrom=from;$('shCoins').textContent=N(S.coins);$('shGems').textContent=N(S.gems);show('shop');crateTick()}
+/* Less than a won stage pays, so flying stays the way to grow. */
+function crateRoll(){const won={coin:Math.round((130+170*Math.random())*Math.pow(TUNE.coinUp,Math.min(12,S.mission)-1)/5)*5},q=Math.random(),can=Object.keys(STOCK).filter(k=>S[k]&&S[STOCK[k]]<3);if(q<.25&&can.length)won.charge=can[Math.floor(Math.random()*can.length)];else if(q<.55)won.gem=2+Math.floor(Math.random()*4);return won}
+function crateOpen(){if(crateWait()>0){crateTick();return}put('orbs_crate',Date.now());if(crateWait()===0)return;const w=crateRoll(),box=$('crateWin');S.coins+=w.coin;S.gems+=w.gem||0;if(w.charge)S[STOCK[w.charge]]++;save();box.textContent='';
+ for(const k of['coin','gem']){if(!w[k])continue;const e=el('span'),i=new Image();i.src='/art/icon_'+k+'.png';i.alt=k;e.append(i,'+'+N(w[k]));box.append(e)}if(w.charge){const e=el('span');e.innerHTML=ICON[w.charge];e.append('+1 '+T(w.charge));box.append(e)}
+ const a=$('crateArt');a.classList.add('open');a.classList.remove('pop');void a.getBoundingClientRect();a.classList.add('pop');sfx('up');shop()}
+const shopGo=from=>{$('crateWin').textContent='';$('crateArt').classList.toggle('open',false);shop(from)};
+tap('crateBtn',()=>shopGo('home'));tap('hShop',()=>shopGo('hangar'));$('hShop').setAttribute('aria-label',T('shop'));$('crateOpen').onclick=()=>{wake();crateOpen()};tap('shBack',()=>shFrom==='hangar'?hangar():home());setInterval(crateTick,1000);
 tap('rankBtn',()=>{rkStage=0;rankOpen('home')});tap('mRank',()=>{rkStage=sel;rkDiff=selD;rankOpen('map')});tap('endRank',()=>rankOpen('end'));tap('rkBack',()=>{rkTurn++;rkFrom==='map'?map():rkFrom==='end'?show('end'):home()});
 [...$('rkTabs').children].forEach((b,i)=>b.onclick=()=>{if(rkStage)rkLast=rkStage;rkStage=i?rkLast:0;sfx('tap');rankDraw()});tap('rkPrev',()=>{rkStage=(rkStage+10)%12+1;rankDraw()});tap('rkNext',()=>{rkStage=rkStage%12+1;rankDraw()});tap('rkRename',()=>{rkAsk=true;rankDraw();$('rkInput').focus()});
 $('rkForm').onsubmit=async e=>{e.preventDefault();const b=$('rkSave'),n=$('rkInput').value.trim();if(b.disabled)return;b.disabled=true;let r;try{r=rkAsk?await rankCall('orbs_rename',{p_token:rankToken(),p_name:n}):await rankFlush(n)}catch(x){r=null}b.disabled=false;
@@ -565,7 +593,7 @@ tap('radioBtn',async()=>{if(radio.paused){radio.src='https://stream.kobs.uk/list
 async function nowPlaying(){try{const r=await fetch('https://stream.kobs.uk/api/nowplaying_static/kobstation.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json(),s=d.now_playing&&d.now_playing.song;track=s&&s.title?(s.title+(s.artist?' · '+s.artist:'')).slice(0,48):'';if(!radio.paused)radioText()}catch(e){}}
 setInterval(()=>{if(!radio.paused)nowPlaying()},25000);
 /* ---------- start ---------- */
-resize();words();home();requestAnimationFrame(n=>{last=n;loop(n)});
+resize();words();home();crateTick();requestAnimationFrame(n=>{last=n;loop(n)});
 if(Q.get('boss')==='1'){const b=$('startBtn');b.addEventListener('click',()=>{wv.i=wv.list.length;wv.rafts=[];wv.boss=1.2;P.power=6})}
 if(ADMIN)window.ORBS={get S(){return S},get M(){return M},TUNE,pace,cost,capOf,SHIPS,X,PETS,petCost,STAT,STAGES,BOSS,medals,unlocked,get diff(){return diff},dmg,foeHp,begin,step,draw,get s(){return{state,t,P,boss,foes,bul,score,coinsRun,gemsRun,H,drops,fx,shots,wv}},hpMax,stop(){paused=true},boss(){wv.i=wv.list.length;wv.boss=.01},use,GEAR,STOCK,stockCost,lines,get wv(){return wv}};
 })();
