@@ -54,8 +54,8 @@ function readyGround(){const m=state==='menu'?target():stage,key='ocean'+Math.fl
 const shade={};function shadow(n){if(shade[n])return shade[n];const i=ART[n];if(!ok(i))return null;const c=document.createElement('canvas'),s=96/i.naturalWidth;c.width=96;c.height=Math.round(i.naturalHeight*s);const x=c.getContext('2d');x.drawImage(i,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle='#020814';x.fillRect(0,0,c.width,c.height);return shade[n]=c}
 function drawShadow(n,x,y,w,rot=0){const s=shadow(n);if(!s)return;const z=w*.62;img(s,x+w*.42+10,y+w*.55+26,z,z*s.height/s.width,rot)}
 function drawGround(){const g=readyGround();if(!g)return false;const h=W*g.height/g.width,sy=(time*GROUND)%h;for(let y=sy-h;y<H;y+=h)ctx.drawImage(g,0,y,W,h+1);
+ if(marks.length)marks=marks.filter(m=>time>=m.at&&time-m.at<m.life);
  for(const m of marks){const a=time-m.at,y=m.y+a*GROUND;if(m.ring){const k=a/m.life;ctx.globalAlpha=(1-k)*.75;ctx.strokeStyle='#dff6ff';ctx.lineWidth=1+3*(1-k);ctx.beginPath();ctx.ellipse(m.x,y,m.s*(.3+k),m.s*(.3+k)*.8,0,0,TAU);ctx.stroke()}else{ctx.globalAlpha=Math.min(.6,(1-a/m.life)*1.4);img(SP.smoke,m.x,y,m.s*1.6)}}ctx.globalAlpha=1;
- if(marks.length)marks=marks.filter(m=>time-m.at<m.life);
  ctx.globalAlpha=.3;if(state!=='menu'&&P){if(boss)drawShadow('boss',boss.x,boss.y,BW);for(const f of foes)drawShadow('enemy'+f.kind,f.x,f.y,f.w,f.kind===1?0:f.rot);if(state!=='over')drawShadow('ship'+S.tier,P.x,P.y,[98,112,130][S.tier-1])}
  for(const c of clouds){if(saver&&c.n===3)continue;const i=PLACE['cloud'+c.n];if(!ok(i))continue;const span=H+360,y=(c.y*span+time*c.v)%span-180,cx=c.side<0?W*c.o:W*(1-c.o);ctx.globalAlpha=.42;ctx.drawImage(i,cx-c.w/2,y-c.w*.28,c.w,c.w*i.naturalHeight/i.naturalWidth)}ctx.globalAlpha=1;return true}
 const splash=(x,y,s)=>{if(marks.length<26)marks.push({x:x+s*.3,y:y+s*.45,s,at:time,life:1.1,ring:1})},oil=(x,y,s)=>{if(marks.length<26)marks.push({x,y,s,at:time,life:9})};
