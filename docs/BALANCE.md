@@ -41,3 +41,22 @@ Read by eye from frames 1/20 second apart, scaled to the 540-wide Orbs world, so
 - Lesson: an upgrade shows as more and bigger shots, not faster ones. The gun now stays at 2.6 to 3.1 volleys a second and 530 to 580 speed. Damage per second at each weapon level is unchanged from 2.4.0.
 - Boss shots move at about 155, close to Orbs' spray from the middle missions on.
 - Replaces the 2.4.0 firing rates listed above (2.6 to 5.6).
+
+## Watched and timed: first missions of four games (2.5.0)
+Read by eye from gameplay videos on 26 December 2026, so approximate.
+
+| Game | Gun at the start | First mission | Boss | Choices or upgrades |
+|---|---|---|---|---|
+| Wing Fighter | 1 thin line, 3 after about a minute | about 6 minutes, 30 waves of about 10 | about 35 s | first at about 53 s, then every 10 to 35 s, often right after a cleared wave |
+| Sky Force Reloaded | 1 thin line | about 3 min 45 s, a few enemies at a time | about 70 s | none in the mission, only between missions |
+| 1945 Air Force | 2 to 3 thin lines | about 75 s | about 30 s | gun pickups; plane upgrades between missions |
+| Galaxy Attack | not usable: the player already had upgrades | 30 to 60 s | none seen | pickups that change the ship |
+
+Videos: youtube.com/watch?v=AYdHn82R9kY, vty8h_mC65c, 9yLCA7ZMxsQ, 3QdmLDmDZmI.
+
+What Orbs took from them
+- More, smaller waves: 5 to 7 a mission with 2 groups each (3 from mission 6). Before: 4 to 6 waves with 3 to 5 groups.
+- A wave is cleared, "CLEAR" shows, there is a breath, and only then can a choice open. Boss choices are unchanged.
+- First choice at about 21 to 29 s (was 11 to 15 s). `TUNE.need` and `TUNE.pickGap` set this.
+- In missions 1 to 3 the opening wave does not shoot.
+- Orbs missions stay near 80 to 140 s on purpose: short sessions on a phone.

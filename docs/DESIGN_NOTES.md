@@ -8,7 +8,7 @@ Rules the game follows, from shoot 'em up guides and from games people play a lo
 - Enemies never fire from the screen edge or from close by. Every beam has a warning line.
 - Getting hit clears the shots around you and gives a moment of safety.
 - Moving is the only control. The ship fires by itself.
-- A power is offered right at the start, then on each level. One option always improves something the player already owns.
+- A power is offered only after a cleared wave, or during the boss. One option always improves something the player already owns.
 - Level 4 of a power is a new form, not just a bigger number.
 - Three medals per mission, each paid once, so earlier missions are worth replaying.
 

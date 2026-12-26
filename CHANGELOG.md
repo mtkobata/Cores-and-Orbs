@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0 — Room to breathe
+- Smaller waves, and more of them. Clear one, see CLEAR, take a breath.
+- Power choices open only between waves or during the boss, never in the middle of a wave.
+- The first wave of missions 1 to 3 does not shoot.
+
 ## 2.4.1 — Calmer gun
 - Weapon levels add more and bigger shots instead of faster ones, matching timings taken from the reference recording. Damage is unchanged.
 
