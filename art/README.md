@@ -27,4 +27,4 @@ The `anime` folder holds a second set with the same names. The Art button on the
 ## Planes 4 to 6 and paints
 - `art/anime/ship4.png` (WASP), `ship5.png` (TITAN), `ship6.png` (PHANTOM): 420 x 420, nose up, transparent, like the first three.
 - Paints recolour the main body colour by itself, so a new drawing works with every paint. If its main colour changes, update `hue` for that plane in `SHIPS` in `game.js`.
-- Orbs are drawn in code: see `orb()` in `game.js`.
+- Orbs are lights drawn in code: see `orb()` and `orbit()` in `game.js`. The blueprint is made from the plane picture by `wire()`.

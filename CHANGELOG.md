@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.0 — Blueprint upgrades, glowing Orbs
+- Upgrades: a live blueprint of your plane that fills up with the parts you own, one part at a time on a sliding ribbon, tick marks for every step, now-and-next numbers and a small demo of the weapon. Hold the button to keep upgrading.
+- The cannon gains a line of fire every 10 steps (was 15).
+- Orbs are lights that circle the plane: a second light at level 5, a third at level 10. New names: Ember, Midas, Aegis, Vita, Frost, Volt.
+
 ## 3.1.0 — Planes, style and Orbs
 - The hangar has four tabs: planes, upgrades, style and Orbs.
 - Six planes with their own guns, bought with gems. Upgrades carry over to every plane. Ship levels from older saves become planes you own.
