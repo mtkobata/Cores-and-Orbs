@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.6.1 — Trails and restart
+- Missiles leave smoke trails. Restart button in the pause menu.
+
 ## 2.6.0 — Red or blue
 - Gun pickups float and change colour. Red is a wide shot, blue is a piercing laser shot. Match your colour to level up.
 - Faster enemies, and the last few of each wave panic.

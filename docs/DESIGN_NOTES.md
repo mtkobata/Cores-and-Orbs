@@ -22,3 +22,8 @@ Rules the game follows, from shoot 'em up guides and from games people play a lo
 - Selling power, or making old missions harder to push spending. It is the main complaint in Wing Fighter's reviews.
 
 Sources: shmups.wiki "Boghog's bullet hell shmup 101"; gamedeveloper.com "Finding the Fun: Archero"; reviews of Sky Force Reloaded (gamegrin, Push Square) and Phoenix 2 (TouchArcade); App Store reviews of Wing Fighter.
+
+**From the Raiden Fighters Remix trailer (26 December 2026)**
+- Added: smoke trails on missiles, restart from the pause menu.
+- Biggest gap with Orbs: the ground. Each stage flies over a place (sea, desert, airfield) with shadows and craters. Orbs only has empty space.
+- Later: small wingmen that fly beside the ship, a practice mode where enemies do not shoot, world ranking, stage and boss music.
