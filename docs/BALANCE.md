@@ -66,3 +66,6 @@ What Orbs took from them
 - Gun 3.4 to 3.9 volleys a second, shot speed 640 to 690, still nearly flat. Damage per second unchanged.
 - Break after a wave .8 (was 1.5), groups arrive 1.4 apart (was 1.75). First choice at about 18 to 25 s.
 - Pause menu has Speed: Calm 85%, Normal, Fast 115%, saved as `orbs_speed`. If Thierry settles on one, move it into `TUNE.pace`. Reset it to Normal for any ranked mode.
+
+## Faster enemies (2.5.2), asked for by Thierry
+- `TUNE.mob` 1.45 multiplies how fast enemies fly, weave and dive. Their shots, the boss and the player's gun are not affected. The kamikaze's last plunge is 330 instead of 390 before the multiplier, so it stays dodgeable.

@@ -58,7 +58,7 @@ let P,shots=[],foes=[],bul=[],drops=[],fx=[],texts=[];
 /* ---------- balance: every number that decides how hard the game is (reasons in docs/BALANCE.md) ----------
    Enemies and the player both grow by a percentage, so the gap between them stays about the same for ever.
    Missions run in groups of four: easier, normal, harder, HARD with double gems, then a drop. */
-const TUNE={grow:1.24,cycle:[.9,1.06,1.2,1.5],ramp:[1,1.35,1.75,2.15,2.6,3.05,3.5],boss:1900,bossFirst:3600,hit:.45,hitHard:1.45,help:.08,helpMax:.32,gun:1.1,cost:110,costUp:1.2,coin:7,coinUp:1.19,fire:[.6,.95,.75,1.1,.9,1.25],pickGap:7,need:[13,11,2],slots:4,blast:100,
+const TUNE={grow:1.24,cycle:[.9,1.06,1.2,1.5],ramp:[1,1.35,1.75,2.15,2.6,3.05,3.5],boss:1900,bossFirst:3600,hit:.45,hitHard:1.45,help:.08,helpMax:.32,gun:1.1,cost:110,costUp:1.2,coin:7,coinUp:1.19,fire:[.6,.95,.75,1.1,.9,1.25],mob:1.45,pickGap:7,need:[13,11,2],slots:4,blast:100,
  // World speed by mission. Slows enemies, shots and bosses, never the player's steering.
  pace:[.8,.84,.87,.9,.92,.94,.96,.98,1,1],
  // The gun, by weapon level 1 to 6: volleys a second, damage of a whole volley, shot speed.
@@ -175,12 +175,12 @@ function steer(dt){const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.
 function step(dt){if(picking)return;if(hitStop>0){hitStop-=dt;return}time+=dt;if(P)P.kick=Math.max(0,P.kick-dt*14);if(slow>0){slow-=dt;dt*=.4}const hand=dt;dt*=pace();t+=dt;shake=Math.max(0,shake-dt);white=Math.max(0,white-dt*1.4);if(banner&&(banner.life-=dt)<=0)banner=null;
  if(state==='play'||state==='won'){P.safe-=dt;steer(hand);if(state==='play'){firePlayer(dt);director(dt);powers(dt);tryLevel()}}
  if(boss)bossTick(dt);
- for(const f of foes){f.age+=dt;f.flash=Math.max(0,f.flash-dt*6);
-  if(f.move==='snake'){f.y+=f.vy*dt;f.x=W/2+Math.sin(f.age*2+f.ph)*180*f.s}
-  else if(f.move==='dive'){if(f.y<190||!f.lock){f.y+=f.vy*dt;if(f.y>=190){f.lock=aim(f.x,f.y);f.lock=clamp(f.lock,.5,2.64)}}else{f.x+=Math.cos(f.lock)*390*dt;f.y+=Math.sin(f.lock)*390*dt;f.rot=f.lock-Math.PI/2}}
-  else if(f.move==='side'){if(f.age>f.delay){f.x-=f.s*150*dt;f.y+=(f.vy+Math.sin(f.age*2)*30)*dt}}
-  else if(f.move==='hold'){if(f.age<11){f.y+=(f.hold-f.y)*Math.min(1,dt*1.6);f.x+=Math.cos(f.age*.9)*32*dt}else f.y+=150*dt}
-  else f.y+=f.vy*dt;
+ for(const f of foes){const m=f.move==='hold'?dt:dt*TUNE.mob;f.age+=m;f.flash=Math.max(0,f.flash-dt*6);
+  if(f.move==='snake'){f.y+=f.vy*m;f.x=W/2+Math.sin(f.age*2+f.ph)*180*f.s}
+  else if(f.move==='dive'){if(f.y<190||!f.lock){f.y+=f.vy*m;if(f.y>=190){f.lock=aim(f.x,f.y);f.lock=clamp(f.lock,.5,2.64)}}else{f.x+=Math.cos(f.lock)*330*m;f.y+=Math.sin(f.lock)*330*m;f.rot=f.lock-Math.PI/2}}
+  else if(f.move==='side'){if(f.age>f.delay){f.x-=f.s*150*m;f.y+=(f.vy+Math.sin(f.age*2)*30)*m}}
+  else if(f.move==='hold'){if(f.age<11){f.y+=(f.hold-f.y)*Math.min(1,m*2.3);f.x+=Math.cos(f.age*.9)*32*m}else f.y+=150*m}
+  else f.y+=f.vy*m;
   f.fire-=dt*(wv.i===0&&stage<4?0:TUNE.fire[Math.min(5,Math.max(0,wv.i))])*(isHard(stage)?1.15:1);if(f.fire<=0&&f.y>20&&f.y<H*.55&&f.x>24&&f.x<W-24&&hyp(f.x-P.x,f.y-P.y)>190&&state==='play'){const v=165+Math.min(60,stage*5);if(f.kind===1){f.fire=rnd(2.6,4.6)-Math.min(1.2,stage*.12);shoot(f.x,f.y+14,aim(f.x,f.y),v)}else if(f.kind===3){f.fire=1.35;f.alt=!f.alt;if(f.alt)for(let k=-2;k<=2;k++)shoot(f.x,f.y+30,aim(f.x,f.y)+k*.2,v,'fan');else for(let k=0;k<12;k++)shoot(f.x,f.y,k*TAU/12+f.age,v*.8)}else f.fire=9}
   if(state==='play'&&!f.dead&&hyp(f.x-P.x,f.y-P.y)<f.r+13){hurt(20);if(f.kind!==3)killFoe(f)}
   if(f.y>H+90||f.x<-140&&f.s>0||f.x>W+140&&f.s<0)f.dead=true}

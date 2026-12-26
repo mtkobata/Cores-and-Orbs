@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.2 — Faster enemies
+- Enemies fly in, weave and dive 45% faster. Their shots and the boss are unchanged.
+
 ## 2.5.1 — Middle speed
 - Faster than 2.5.0, slower than 2.3.0: enemies, gun and breaks between waves.
 - New Speed setting in the pause menu: Calm, Normal or Fast.
