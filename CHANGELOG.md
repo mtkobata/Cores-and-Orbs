@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.0 — Install
+- A Settings screen with sound, game speed and Install.
+- Install: the browser asks on Android and desktop Chrome, a short guide on iPhone.
+- `sw.js`: the game opens without internet. The newest version is always tried first.
+
 ## 4.2.1
 - A proper Back button, the same on every screen.
 
