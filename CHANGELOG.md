@@ -2,6 +2,7 @@
 
 ## 4.6.0 — Accounts
 - Optional KOBS account, the same one as Realms: Settings, Account. Progress is saved to it and follows the player to another phone.
+- Players without an account see a Log in link on the home screen and Save my progress after every flight.
 - If a phone and the account are different, the game asks which to keep. Log out and Delete account are there too.
 - A privacy page in four languages: /privacy.
 
