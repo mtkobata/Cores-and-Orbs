@@ -50,3 +50,14 @@ In the game since 3.0.0: hangar gear, firepower bar, slow time with charges, kil
 | Railgun pairs, laser fences | late stages only | later |
 
 Stage lessons: each stage introduces one or two new things, moves through two or three settings, places survivors next to danger, and ends with a boss of its own or a mini-boss. Day and night stages alternate. Scenery can be shot for coins.
+
+## From Thierry's own play of Sky Force Reloaded, stage 1 (27 December 2026)
+- He flew about 100 seconds, reached 50% of the enemies and lost to a line of three helicopters. First flight paid 48 stars; the cheapest upgrade costs 30, so even a lost first flight buys something.
+- Rescues: 10 people in one stage, often two close together. A ring fills while you hover, a small face shows their mood, and they stay visible for a long time.
+- Losing shows the same full summary as winning. In 4.4.0.
+- On game over the stars sit behind one big Collect button, with a small x2 button next to it. A natural place for our ad by choice.
+- One tip on its own screen just before the flight, always about something in that stage.
+- Wrecks stay on the ground, burning and smoking. Big enemies flash and burn before they explode.
+- Lifting the finger darkens the game, slows it and shows pause.
+- Options: language, two ways to steer, music and sound separately, restore purchases, privacy.
+- The map shows the four goals under the stage. Difficulty multiplies the score.
