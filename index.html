@@ -83,6 +83,8 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
 #crateArt{display:block;width:110px;height:92px;margin:0 auto 4px}#crateArt.pop{animation:pop .35s}#crateArt.open .lid{transform:translateY(-15px) rotate(-9deg)}.lid{transform-origin:50% 40%;transition:transform .25s}#crateWin{display:flex;justify-content:center;gap:8px;min-height:36px;margin:2px 0 8px}#crateWin span{display:flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:9px;background:#0006;border:1px solid var(--gold);font-weight:800;animation:pop .35s}#crateWin img,#crateWin svg{width:22px;height:22px}
 .soon{display:flex;align-items:center;gap:10px;text-align:left}.soon img{width:44px;height:44px;flex:none}.soon div{flex:1;min-width:0}.soon p{margin:2px 0 0}.soon em{flex:none;max-width:84px;padding:6px 8px;border-radius:8px;background:#1b2a50;font-style:normal;font-weight:800;font-size:12px;line-height:1.2;text-align:center;color:#9fb4d6}
 #crateBtn{position:absolute;left:0;top:4px;z-index:1;width:74px;padding:7px 4px 6px;border-radius:12px;background:#0b1024cc;border:1px solid #ffffff22;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:#c2cee8}#crateBtn svg{display:block;width:44px;height:37px;margin:0 auto 3px}#crateBtn.ready{border-color:var(--gold);color:#2a1400;background:linear-gradient(#ffe08a,#f0a020)}#crateBtn.ready svg{animation:bob2 1.6s ease-in-out infinite}@keyframes bob2{50%{transform:translateY(-3px)}}
+#instBtn{position:absolute;right:0;top:4px;z-index:1;width:74px;padding:7px 2px 6px;border-radius:12px;background:linear-gradient(#3f7dff,#1f55d6);border:1px solid #9fc4ff;font-size:12px;font-weight:800}#instBtn svg{display:block;width:37px;height:37px;margin:0 auto 3px}
+#install{gap:14px;background:linear-gradient(#0d1a3c,#070a18 60%)}#install img{width:96px;height:96px;border-radius:22px;margin-top:4vh}#install h2{margin:0;font-size:26px;font-weight:900;text-align:center}#install ol{margin:0;padding:0;width:min(340px,100%);list-style:none;counter-reset:n}#install li{counter-increment:n;display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff1c;font-size:16px;line-height:1.35}#install li::before{content:counter(n);flex:none;width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center;font-weight:900;color:#2a1400;background:#ffc23d}#install p{margin:0;max-width:340px;font-size:14px;line-height:1.4;text-align:center;color:#c2cee8}
 .plus{width:34px;height:34px;border-radius:9px;background:linear-gradient(#ffe08a,#f0a020);color:#2a1400;font-size:20px;font-weight:900}
 @media(max-height:640px){#home h1{margin-top:0;font-size:60px}.big{min-height:48px;font-size:18px}.emblem{width:180px}#end{gap:8px;justify-content:flex-start}}
 @media(max-width:374px){.row .purse{gap:5px}.row .purse span{padding:0 8px 0 5px}#map .back,#hangar .back,#shop .back{padding-right:6px}#map .back span,#hangar .back span,#shop .back span{display:none}}
@@ -97,7 +99,7 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="row"><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="homeCoins" style="font-style:normal">0</i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="homeGems" style="font-style:normal">0</i></span></div>
    <select id="lang" aria-label="Language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option></select></div>
   <h1>Orbs</h1><p data-t="tag"></p>
-  <div class="duo"><button id="crateBtn" type="button"><svg viewBox="0 0 100 86" aria-hidden="true"><path d="M10 34h80v44a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#2f6df0" stroke="#0b1430" stroke-width="4"/><path d="M22 36v45M78 36v45" stroke="#173a8f" stroke-width="7"/><g class="lid"><path d="M7 34l6-17a5 5 0 0 1 5-3h64a5 5 0 0 1 5 3l6 17z" fill="#5b93ff" stroke="#0b1430" stroke-width="4" stroke-linejoin="round"/><path d="M25 16l-4 17M75 16l4 17" stroke="#2a59c9" stroke-width="7"/></g><circle cx="50" cy="42" r="12" fill="#ffc23d" stroke="#0b1430" stroke-width="4"/><circle cx="47" cy="39" r="4" fill="#fff3c4"/></svg><span id="crateSmall"></span></button><canvas id="homeShip" aria-hidden="true"></canvas></div><b id="pilot"></b>
+  <div class="duo"><button id="crateBtn" type="button"><svg viewBox="0 0 100 86" aria-hidden="true"><path d="M10 34h80v44a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#2f6df0" stroke="#0b1430" stroke-width="4"/><path d="M22 36v45M78 36v45" stroke="#173a8f" stroke-width="7"/><g class="lid"><path d="M7 34l6-17a5 5 0 0 1 5-3h64a5 5 0 0 1 5 3l6 17z" fill="#5b93ff" stroke="#0b1430" stroke-width="4" stroke-linejoin="round"/><path d="M25 16l-4 17M75 16l4 17" stroke="#2a59c9" stroke-width="7"/></g><circle cx="50" cy="42" r="12" fill="#ffc23d" stroke="#0b1430" stroke-width="4"/><circle cx="47" cy="39" r="4" fill="#fff3c4"/></svg><span id="crateSmall"></span></button><button id="instBtn" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v18M12 17l8 8 8-8M7 27v4a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3v-4"/></svg><span data-t="inst"></span></button><canvas id="homeShip" aria-hidden="true"></canvas></div><b id="pilot"></b>
   <div class="stats"><div><small data-t="best"></small><b id="homeBest">0</b></div></div>
   <div class="next"><b id="missionName"></b><span id="missionStars"></span></div>
   <div class="stack"><button class="big" id="playBtn" type="button"><span data-t="play"></span></button>
@@ -141,6 +143,10 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="card soon"><img src="/art/icon_coin.png" alt=""><div><b data-t="doubler"></b><p data-t="doublerD"></p></div><em data-t="soon"></em></div>
   <div class="card soon"><img src="/art/icon_gem.png" alt=""><div><b data-t="packs"></b><p data-t="packsD"></p></div><em data-t="soon"></em></div>
  </section>
+ <section class="screen" id="install" hidden>
+  <div class="row"><button class="back" id="inBack" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button></div>
+  <img src="/icon-192.png" alt="" loading="lazy"><h2 data-t="instT"></h2><ol id="inSteps"></ol><p id="inNote"></p>
+ </section>
  <section class="screen" id="rank" hidden>
   <div class="row"><button class="back" id="rkBack" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button><b data-t="ranking"></b><span style="width:100px"></span></div>
   <div class="chips" id="rkTabs"><button type="button" data-t="rkAll"></button><button type="button" data-t="rkOne"></button></div>
@@ -152,6 +158,6 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
  </section>
  <section class="screen" id="pause" hidden><h2 data-t="paused"></h2><button class="big" id="resumeBtn" type="button" data-t="resume"></button><button class="big cool" id="againBtn" type="button" data-t="again"></button><button class="big cool" id="speedBtn" type="button"></button><button class="big cool" id="quitBtn" type="button" data-t="quit"></button></section>
 </main>
-<script src="/game.js?v=ac8371b1"></script>
+<script src="/game.js?v=06dea48c"></script>
 </body>
 </html>
