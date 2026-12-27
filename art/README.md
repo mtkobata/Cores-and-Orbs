@@ -32,3 +32,6 @@ The `anime` folder holds a second set with the same names. The Art button on the
 ## Bosses and places (4.0.0)
 - `art/anime/crab.png` (Crustor), `scorp.png` with `scorppod.png` (Stingrax), `noct.png` with `noctpod.png` (Nocturne). Seen from above, facing down. Made by `tools/art/bosses.py` (run inside `tools/art`). If a new drawing has its guns elsewhere, change `eye`, `chest`, `las` and `pod` for that boss in `BOSS`.
 - `art/world/desert.webp` and `city.webp`: same rules as the ocean, made by `tools/art/places.py`. In the city the river is the calm middle; boats follow it with `river()` in `game.js`, so keep its shape.
+
+## Cargo (4.5.0)
+- `art/anime/cargo_sea.png` (on its float, also used on the city river) and `cargo_land.png` (with its parachute): about 240 wide, transparent, seen from above and a little in front. Made by `python3 cargo.py` inside `tools/art`.
