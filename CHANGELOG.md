@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.4.0 — Flight summary
+- After every flight, win or lose: enemies destroyed, pilots rescued, hits taken and coins picked up, with rings that fill.
+- A record for every stage and difficulty.
+
 ## 4.3.0 — Install
 - A Settings screen with sound, game speed and Install.
 - Install: the browser asks on Android and desktop Chrome, a short guide on iPhone.
