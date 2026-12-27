@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.5.0 — Cargo
+- Rescues are now lost cargo: eight crates a stage, some in pairs that can be lifted together. New crate drawings for sea and land. The medal needs all eight; medals already won stay.
+- Wrecks stay on the ground, burning. Boats sink. Damaged helicopters and guns catch fire, and big enemies go up in several explosions.
+- A tip at the start of every stage.
+
 ## 4.4.0 — Flight summary
 - After every flight, win or lose: enemies destroyed, pilots rescued, hits taken and coins picked up, with rings that fill.
 - A record for every stage and difficulty.

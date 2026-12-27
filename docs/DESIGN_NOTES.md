@@ -61,3 +61,5 @@ Stage lessons: each stage introduces one or two new things, moves through two or
 - Lifting the finger darkens the game, slows it and shows pause.
 - Options: language, two ways to steer, music and sound separately, restore purchases, privacy.
 - The map shows the four goals under the stage. Difficulty multiplies the score.
+- Ads, as Thierry saw them: after a run the player collects the reward, then an ad plays by itself, then the main menu. For Orbs: the ad goes between the end screen and the map, never before the reward is shown, and "No ads" removes it.
+- His choice: what we rescue is cargo, not people. In 4.5.0, with burning wrecks, bigger explosions and stage tips.
