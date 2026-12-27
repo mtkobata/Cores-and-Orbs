@@ -18,7 +18,7 @@ Browsers keep `game.js` for a while. Change the `?v=` after `/game.js` in `index
 
 ## Accounts
 
-Sign-in is Supabase Auth of the project `kobs-realms`, shared with Realms, so never change its settings for Orbs alone. The save lives in `orbs.saves`, one row per account, reached only through `orbs_save_get`, `orbs_save_put` and `orbs_account_delete`. `orbs_save_put` takes the version the phone last saw and refuses to write over a newer one. Anything new that belongs to the player's progress must be added to `pack()` and `unpack()` in `game.js`. Things bought with real money must never live in that save: players can edit it. Links in emails return to the game only if the address is in Supabase under Authentication, URL Configuration, Redirect URLs. If data is added, update `privacy.html`.
+Sign-in is Supabase Auth of the project `kobs-realms`, shared with Realms, so never change its settings for Orbs alone. The save lives in `orbs.saves`, one row per account, reached only through `orbs_save_get`, `orbs_save_put` and `orbs_account_delete`. `orbs_save_put` takes the version the phone last saw and refuses to write over a newer one. Anything new that belongs to the player's progress must be added to `pack()` and `unpack()` in `game.js`. Things bought with real money must never live in that save: players can edit it. Links in emails return to the game only if the address is in Supabase under Authentication, URL Configuration, Redirect URLs. If data is added, update `privacy.html`. Google and Apple buttons appear by themselves when the provider is on in Supabase (the page asks `/auth/v1/settings`). Adding one to an open account also needs "Allow manual linking". Apple's web secret expires every six months.
 
 ## Ranking
 
