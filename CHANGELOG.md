@@ -1,7 +1,8 @@
 # Changelog
 
 ## 4.3.0 — Install
-- An Install button on the home screen: the browser asks on Android and desktop Chrome, a short guide on iPhone.
+- A Settings screen with sound, game speed and Install.
+- Install: the browser asks on Android and desktop Chrome, a short guide on iPhone.
 - `sw.js`: the game opens without internet. The newest version is always tried first.
 
 ## 4.2.1
