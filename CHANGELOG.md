@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.2.1
+- A proper Back button, the same on every screen.
+
 ## 4.2.0 — Free crate
 - A free crate every three hours: always coins, 30% of the time gems too, 25% a charge. An average crate pays less than half of a won stage.
 - A shop screen (home screen and the + in the hangar). The coin doubler and gem packs are only announced there. Nothing is for sale and no payment code exists.
