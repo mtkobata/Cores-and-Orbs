@@ -347,6 +347,8 @@ function draw(){ctx.setTransform(scale,0,0,scale,0,0);if(!drawGround()){const sy
 /* The three buttons that open over the ship when the thumb lifts. */
 let kitKey='';function kit(){const on=resting()&&P.idle>.3,b=$('kit');if(b.hidden===!!on)b.hidden=!on;if(!on)return;const r=cv.getBoundingClientRect(),k=r.width/W;b.style.left=clamp(P.x,118,W-118)*k+'px';b.style.top=Math.max(150,P.y-74)*k+'px';const key=['laser','guard','bomb'].map(q=>S[q]?S[STOCK[q]]:'x').join()+Math.ceil(P.hp/hpMax()*100)+lang;if(key===kitKey)return;kitKey=key;$('kitHp').textContent=Math.ceil(P.hp/hpMax()*100)+'%';for(const q of['laser','guard','bomb']){const e=$('k_'+q),n=S[q]?S[STOCK[q]]:0;e.classList.toggle('off',!n);e.lastChild.textContent=S[q]?n:'🔒';e.setAttribute('aria-label',T(q)+' '+n)}}
 const N=n=>Math.floor(n).toLocaleString('en-GB');
+// Balances at the top of a screen: short once they pass 100,000.
+const NS=n=>n>=1e6?Math.floor(n/1e4)/100+'M':n>=1e5?Math.floor(n/1e3)+'K':N(n);
 function hud(){const y=top0+10;
  if(boss){const k=boss.hp/boss.max,x=66,w=W-66-70;ctx.fillStyle='#1a0709cc';ctx.beginPath();ctx.roundRect(x-6,y+4,w+12,24,6);ctx.fill();ctx.fillStyle='#4a0d12';ctx.fillRect(x,y+9,w,14);const g=ctx.createLinearGradient(0,y+9,0,y+23);g.addColorStop(0,'#ff6a4a');g.addColorStop(1,'#d80f1f');ctx.fillStyle=g;ctx.fillRect(x,y+9,w*k,14);ctx.textAlign='left';ctx.font='900 12px system-ui,sans-serif';ctx.fillStyle='#fff';ctx.fillText(boss.q.name,x+6,y+20);ctx.fillStyle='#0008';for(const m of[.33,.66])ctx.fillRect(x+w*m,y+9,2,14);if(ok(ART[boss.q.img])){ctx.fillStyle='#2a0d10';ctx.strokeStyle='#ff6a4a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(38,y+16,22,0,TAU);ctx.fill();ctx.stroke();ctx.save();ctx.clip();pic(boss.q.img,38,y+17,58);ctx.restore()}}
  else{ctx.textAlign='center';ctx.font='900 24px system-ui,sans-serif';ctx.fillStyle='#fff';ctx.fillText(N(score),W/2,y+24)}
@@ -435,7 +437,7 @@ function T(k,...a){let s=L[lang][k]||L.en[k]||k;a.forEach((v,i)=>s=s.replace('{'
 const key=(n,d)=>d?n+'-'+d:n,beaten=(n,d)=>!!((M[key(n,d)]||0)&16)||!d&&S.mission>n,starsOf=(n,d)=>[1,2,4,8].filter(b=>(M[key(n,d)]||0)&b).length,medals=()=>{let c=0;for(let n=1;n<13;n++)for(let d=0;d<4;d++)c+=starsOf(n,d);return c};
 const unlocked=(n,d=0)=>d?starsOf(n,d-1)===4&&(d<3||S.mission>12):n<=S.mission&&medals()>=NEED[STAGES[n].p];
 let sel=0,selD=0;
-function map(){chosen=0;if(!sel||sel>12)sel=target();while(sel>1&&!unlocked(sel))sel--;if(!unlocked(sel,selD))selD=0;$('mCoins').textContent=N(S.coins);$('mMedals').textContent=medals();const box=$('mapIn'),keep=$('mapScroll').scrollTop,fresh=!box.childElementCount;box.textContent='';const pos=[];
+function map(){chosen=0;if(!sel||sel>12)sel=target();while(sel>1&&!unlocked(sel))sel--;if(!unlocked(sel,selD))selD=0;$('mCoins').textContent=NS(S.coins);$('mMedals').textContent=medals();const box=$('mapIn'),keep=$('mapScroll').scrollTop,fresh=!box.childElementCount;box.textContent='';const pos=[];
  for(let n=1;n<13;n++)pos.push([[24,70,38,74][(n-1)%4],1500-(STAGES[n].p*500+80+((n-1)%4)*112)]);
  for(let p=0;p<3;p++){const z=el('div','zone');z.style.cssText='bottom:'+p*500+'px;background-image:linear-gradient(#070a1899,#070a1822 25%,#070a1822 75%,#070a1899),url(/art/world/'+PLACES[p]+'.webp)';const h=el('b','',T('p'+p));z.append(h);if(medals()<NEED[p])z.append(el('span','gate','★ '+medals()+' / '+NEED[p]));box.append(z)}
  const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','0 0 100 1500');v.setAttribute('preserveAspectRatio','none');v.innerHTML='<polyline points="'+pos.map(q=>q.join()).join(' ')+'" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';box.append(v);
@@ -445,8 +447,8 @@ function map(){chosen=0;if(!sel||sel>12)sel=target();while(sel>1&&!unlocked(sel)
  show('map');if(fresh||map.last!==sel){map.last=sel;$('mapScroll').scrollTop=pos[sel-1][1]-$('mapScroll').clientHeight/2}else $('mapScroll').scrollTop=keep}
 /* ---------- screens ---------- */
 function show(id){for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;$('pauseBtn').hidden=!!id||state!=='play';$('fps').hidden=!ADMIN}
-function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);$('lang').value=lang;kitKey='';$('soundBtn').textContent=T('sound')+': '+T(sound?'on':'off');home(true)}
-function home(quiet){{const m=target(),b=M[m]||0;$('missionName').textContent=T('mission')+' '+m+' · '+T('n'+m);$('missionStars').textContent='★ '+medals()+' / 192'}$('homeBest').textContent=N(S.best);$('homeCoins').textContent=N(S.coins);$('homeGems').textContent=N(S.gems);$('pilot').textContent=X.name||plane().name;$('hangarDot').hidden=!canBuy();if(!quiet){state='menu';P=null;boss=null;show('home');crateTick()}}
+function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);$('lang').value=lang;for(const b of document.querySelectorAll('.back'))b.setAttribute('aria-label',T('back'));kitKey='';$('soundBtn').textContent=T('sound')+': '+T(sound?'on':'off');home(true)}
+function home(quiet){{const m=target(),b=M[m]||0;$('missionName').textContent=T('mission')+' '+m+' · '+T('n'+m);$('missionStars').textContent='★ '+medals()+' / 192'}$('homeBest').textContent=N(S.best);$('homeCoins').textContent=NS(S.coins);$('homeGems').textContent=NS(S.gems);$('pilot').textContent=X.name||plane().name;$('hangarDot').hidden=!canBuy();if(!quiet){state='menu';P=null;boss=null;show('home');crateTick()}}
 const MODS=Object.keys(GEAR),capOf=m=>GEAR[m].max,cost=m=>S[m]?Math.round(GEAR[m].base*Math.pow(GEAR[m].up,S[m]-1)/5)*5:GEAR[m].unlock;
 const canBuy=()=>SHIPS.some((q,i)=>i&&!X.ships.includes(i)&&S.gems>=q.cost)||MODS.some(m=>S[m]<capOf(m)&&S.coins>=cost(m));
 let tab='planes',view=0,look={},seen='';
@@ -456,7 +458,7 @@ function act(text,price,icon,on,fn){const b=$('actBtn');b.hidden=!text;if(!text)
 // Keep the button pressed to go on upgrading.
 let holdable=false,holdT=0,heldFor=0;
 const pop=()=>{const e=$('hShip');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
-function hangar(){$('hCoins').textContent=N(S.coins);$('hGems').textContent=N(S.gems);for(const b of $('tabs').children){const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}for(const k of['planes','gear','style','orbs'])$('t_'+k).hidden=k!==tab;
+function hangar(){$('hCoins').textContent=NS(S.coins);$('hGems').textContent=NS(S.gems);for(const b of $('tabs').children){const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}for(const k of['planes','gear','style','orbs'])$('t_'+k).hidden=k!==tab;
  $('need').textContent='';$('hangar').dataset.tab=tab;act('');({planes:planesTab,gear:gearTab,style:styleTab,orbs:orbsTab})[tab]();show('hangar')}
 function planesTab(){const id=view||X.ship,q=SHIPS[id],own=X.ships.includes(id),box=$('planes');box.textContent='';SHIPS.forEach((p,i)=>{if(!i)return;const b=el('button','tile'+(i===id?' on':'')+(X.ships.includes(i)?'':' off')),im=new Image();b.type='button';im.src=shipURL(i,X.paint);im.alt='';b.append(im,el('b','',p.name));if(X.ship===i)b.append(el('em','tick','✓'));else if(!X.ships.includes(i)){const e=el('em','gem',p.cost);b.append(e)}b.onclick=()=>{view=i;sfx('tap');hangar()};box.append(b)});
  const d=$('planeInfo');d.textContent='';d.append(el('p','',T('s'+id)));for(const[k,v]of[['power',q.dmg/1.3],['fireRate',q.rate/1.8],['armourS',q.hp/1.6]]){const r=el('div','bar'),i=el('i');i.style.setProperty('--v',Math.round(v*100)+'%');r.append(el('span','',T(k)),i);d.append(r)}
@@ -573,7 +575,7 @@ const crateWait=()=>{const at=Number(get('orbs_crate'))||0,now=Date.now();if(at>
 const clock=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function crateTick(){if(!$('home').hidden){const w=crateWait();$('crateBtn').classList.toggle('ready',!w);$('crateSmall').textContent=w?clock(w):T('crateFree');$('crateBtn').setAttribute('aria-label',T('crate')+' '+(w?T('crateIn',clock(w)):T('crateGo')))}
  if(!$('shop').hidden){const w=crateWait(),b=$('crateOpen');b.disabled=w>0;b.textContent=w?T('crateIn',clock(w)):T('crateGo')}}
-function shop(from){if(from)shFrom=from;$('shCoins').textContent=N(S.coins);$('shGems').textContent=N(S.gems);show('shop');crateTick()}
+function shop(from){if(from)shFrom=from;$('shCoins').textContent=NS(S.coins);$('shGems').textContent=NS(S.gems);show('shop');crateTick()}
 /* Less than a won stage pays, so flying stays the way to grow. */
 function crateRoll(){const won={coin:Math.round((130+170*Math.random())*Math.pow(TUNE.coinUp,Math.min(12,S.mission)-1)/5)*5},q=Math.random(),can=Object.keys(STOCK).filter(k=>S[k]&&S[STOCK[k]]<3);if(q<.25&&can.length)won.charge=can[Math.floor(Math.random()*can.length)];else if(q<.55)won.gem=2+Math.floor(Math.random()*4);return won}
 function crateOpen(){if(crateWait()>0){crateTick();return}put('orbs_crate',Date.now());if(crateWait()===0)return;const w=crateRoll(),box=$('crateWin');S.coins+=w.coin;S.gems+=w.gem||0;if(w.charge)S[STOCK[w.charge]]++;save();box.textContent='';

@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .big{position:relative;width:min(300px,86%);min-height:58px;padding:0 18px;font-weight:900;font-size:21px;letter-spacing:.06em;color:#2a1400;background:linear-gradient(#ffe08a,#ffb021 55%,#f08a10);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
 .big.cool{color:#dfe9ff;background:linear-gradient(#3b4a75,#26325a 55%,#1b2445)}#actBtn{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.big.hot{color:#2a1400;background:linear-gradient(#ffe08a,#ffb021 55%,#f08a10)}.big:active{filter:brightness(1.2)}.big:disabled{filter:grayscale(.8) brightness(.65);cursor:default}
 .link{min-height:44px;padding:0 14px;font-weight:700;font-size:14px;color:#b9c6e6}
+.back{display:flex;align-items:center;gap:7px;flex:none;height:44px;padding:0 13px 0 6px;border-radius:12px;font-weight:900;font-size:14px;letter-spacing:.03em;color:#fff;background:linear-gradient(#3f7dff,#1f55d6);border:2px solid #9fc4ff;box-shadow:0 3px 0 #10307e}.back i{width:30px;height:30px;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 5 7.5 12l7 7' fill='none' stroke='%231f55d6' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}.back:active{transform:translateY(3px);box-shadow:none}
 .purse{display:flex;gap:8px}.purse span{display:flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 7px;background:#0b1024cc;border:1px solid #ffffff22;border-radius:9px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.purse img{width:22px;height:22px}
 .row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 #home{background:linear-gradient(#070a1800 40%,#070a18cc)}
@@ -84,6 +85,7 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
 #crateBtn{position:absolute;left:0;top:4px;z-index:1;width:74px;padding:7px 4px 6px;border-radius:12px;background:#0b1024cc;border:1px solid #ffffff22;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:#c2cee8}#crateBtn svg{display:block;width:44px;height:37px;margin:0 auto 3px}#crateBtn.ready{border-color:var(--gold);color:#2a1400;background:linear-gradient(#ffe08a,#f0a020)}#crateBtn.ready svg{animation:bob2 1.6s ease-in-out infinite}@keyframes bob2{50%{transform:translateY(-3px)}}
 .plus{width:34px;height:34px;border-radius:9px;background:linear-gradient(#ffe08a,#f0a020);color:#2a1400;font-size:20px;font-weight:900}
 @media(max-height:640px){#home h1{margin-top:0;font-size:60px}.big{min-height:48px;font-size:18px}.emblem{width:180px}#end{gap:8px;justify-content:flex-start}}
+@media(max-width:374px){.row .purse{gap:5px}.row .purse span{padding:0 8px 0 5px}#map .back,#hangar .back,#shop .back{padding-right:6px}#map .back span,#hangar .back span,#shop .back span{display:none}}
 @media(prefers-reduced-motion:reduce){#homeShip{animation:none}}
 </style>
 </head>
@@ -103,13 +105,13 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="foot"><button class="link" id="rankBtn" type="button">🏆 <span data-t="ranking"></span></button><button class="link" id="radioBtn" type="button"><i id="radioIcon" style="font-style:normal">▶</i><span id="radioText" data-t="radio"></span></button><button class="link" id="soundBtn" type="button"></button></div>
  </section>
  <section class="screen" id="map" hidden>
-  <div class="row"><button class="link" id="mBack" type="button">‹ <span data-t="back"></span></button><button class="link" id="mRank" type="button" style="margin-left:auto">🏆</button><div class="purse"><span><b style="color:#ffc23d">★</b><i id="mMedals" style="font-style:normal"></i></span><span><img src="/art/icon_coin.png" alt="Coins"><i id="mCoins" style="font-style:normal"></i></span></div></div>
+  <div class="row"><button class="back" id="mBack" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button><button class="link" id="mRank" type="button" style="margin-left:auto">🏆</button><div class="purse"><span><b style="color:#ffc23d">★</b><i id="mMedals" style="font-style:normal"></i></span><span><img src="/art/icon_coin.png" alt="Coins"><i id="mCoins" style="font-style:normal"></i></span></div></div>
   <div id="mapScroll"><div id="mapIn"></div></div>
   <div class="info" id="sheet"></div>
   <div class="two"><button class="big cool" id="mHangar" type="button" data-t="hangar"></button><button class="big" id="startBtn" type="button" data-t="start"></button></div>
  </section>
  <section class="screen" id="hangar" hidden>
-  <div class="row"><button class="link" id="hBack" type="button">‹ <span data-t="back"></span></button><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="hCoins" style="font-style:normal"></i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="hGems" style="font-style:normal"></i></span><button class="plus" id="hShop" type="button">+</button></div></div>
+  <div class="row"><button class="back" id="hBack" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="hCoins" style="font-style:normal"></i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="hGems" style="font-style:normal"></i></span><button class="plus" id="hShop" type="button">+</button></div></div>
   <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="planes" data-t="planes"></button><button type="button" role="tab" data-tab="gear" data-t="gear"></button><button type="button" role="tab" data-tab="style" data-t="style"></button><button type="button" role="tab" data-tab="orbs" data-t="orbs"></button></div>
   <div class="bay"><canvas id="hShip" aria-hidden="true"></canvas></div>
   <div class="panel" id="t_planes"><div class="tiles" id="planes"></div><div class="info" id="planeInfo"></div></div>
@@ -129,10 +131,10 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <p id="endTip"></p>
   <button id="endRank" type="button"></button>
   <div class="stack"><button class="big" id="endNext" type="button"></button><button class="big cool" id="endHangar" type="button" data-t="hangar"></button></div>
-  <div class="foot"><button class="link" id="shareBtn" type="button"></button><button class="link" id="endHome" type="button" data-t="back"></button></div>
+  <div class="foot"><button class="link" id="shareBtn" type="button"></button><button class="back" id="endHome" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button></div>
  </section>
  <section class="screen" id="shop" hidden>
-  <div class="row"><button class="link" id="shBack" type="button">‹ <span data-t="back"></span></button><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="shCoins" style="font-style:normal"></i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="shGems" style="font-style:normal"></i></span></div></div>
+  <div class="row"><button class="back" id="shBack" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button><div class="purse"><span><img src="/art/icon_coin.png" alt="Coins"><i id="shCoins" style="font-style:normal"></i></span><span><img src="/art/icon_gem.png" alt="Gems"><i id="shGems" style="font-style:normal"></i></span></div></div>
   <h2 data-t="shop"></h2>
   <div class="card"><svg id="crateArt" viewBox="0 0 100 86" aria-hidden="true"><path d="M10 34h80v44a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#2f6df0" stroke="#0b1430" stroke-width="4"/><path d="M22 36v45M78 36v45" stroke="#173a8f" stroke-width="7"/><g class="lid"><path d="M7 34l6-17a5 5 0 0 1 5-3h64a5 5 0 0 1 5 3l6 17z" fill="#5b93ff" stroke="#0b1430" stroke-width="4" stroke-linejoin="round"/><path d="M25 16l-4 17M75 16l4 17" stroke="#2a59c9" stroke-width="7"/></g><circle cx="50" cy="42" r="12" fill="#ffc23d" stroke="#0b1430" stroke-width="4"/><circle cx="47" cy="39" r="4" fill="#fff3c4"/></svg><b data-t="crate"></b><p data-t="crateD"></p><div id="crateWin" role="status"></div><button class="big" id="crateOpen" type="button"></button></div>
   <h3 data-t="soonT"></h3>
@@ -140,7 +142,7 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
   <div class="card soon"><img src="/art/icon_gem.png" alt=""><div><b data-t="packs"></b><p data-t="packsD"></p></div><em data-t="soon"></em></div>
  </section>
  <section class="screen" id="rank" hidden>
-  <div class="row"><button class="link" id="rkBack" type="button">‹ <span data-t="back"></span></button><b data-t="ranking"></b><span style="width:70px"></span></div>
+  <div class="row"><button class="back" id="rkBack" type="button"><i aria-hidden="true"></i><span data-t="back"></span></button><b data-t="ranking"></b><span style="width:100px"></span></div>
   <div class="chips" id="rkTabs"><button type="button" data-t="rkAll"></button><button type="button" data-t="rkOne"></button></div>
   <div class="row" id="rkStage"><button type="button" id="rkPrev" aria-label="Previous stage">‹</button><b id="rkName"></b><button type="button" id="rkNext" aria-label="Next stage">›</button></div>
   <div class="chips" id="rkDiff"></div>
@@ -150,6 +152,6 @@ select{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#0b1024
  </section>
  <section class="screen" id="pause" hidden><h2 data-t="paused"></h2><button class="big" id="resumeBtn" type="button" data-t="resume"></button><button class="big cool" id="againBtn" type="button" data-t="again"></button><button class="big cool" id="speedBtn" type="button"></button><button class="big cool" id="quitBtn" type="button" data-t="quit"></button></section>
 </main>
-<script src="/game.js?v=05ab16f9"></script>
+<script src="/game.js?v=ac8371b1"></script>
 </body>
 </html>
