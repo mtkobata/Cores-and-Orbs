@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.6.0 — Accounts
+- Optional KOBS account, the same one as Realms: Settings, Account. Progress is saved to it and follows the player to another phone.
+- Players without an account see a Log in link on the home screen and Save my progress after every flight.
+- If a phone and the account are different, the game asks which to keep. Log out and Delete account are there too.
+- A privacy page in four languages: /privacy.
+
 ## 4.5.0 — Cargo
 - Rescues are now lost cargo: eight crates a stage, some in pairs that can be lifted together. New crate drawings for sea and land. The medal needs all eight; medals already won stay.
 - Wrecks stay on the ground, burning. Boats sink. Damaged helicopters and guns catch fire, and big enemies go up in several explosions.
