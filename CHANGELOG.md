@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.8.0 — Unlink
+- The account screen can unlink Google or Apple, as long as another way to log in is left.
+
 ## 4.7.0 — Google and Apple
 - Settings shows which email the game is linked to, and the account screen shows every way to log in.
 - Log in with Google or Apple, or add them to an existing account. Each button appears by itself once that provider is switched on in Supabase.

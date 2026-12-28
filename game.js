@@ -591,6 +591,9 @@ add('wayIn','Continue with {0}','Continuar com {0}','Continuar con {0}','Continu
 add('wayLink','Link {0}','Ligar {0}','Vincular {0}','Lier {0}');
 add('wayOr','or with your email','ou com o seu e-mail','o con tu correo','ou avec ton e-mail');
 add('wayDone','{0} is linked. You can log in with it now.','{0} foi ligado. Agora você pode entrar com ele.','{0} está vinculado. Ya puedes entrar con él.','{0} est lié. Tu peux maintenant te connecter avec.');
+add('wayOff','Unlink {0}','Desligar {0}','Desvincular {0}','Dissocier {0}');
+add('wayOffSure','Unlink {0}? You will stop logging in with it. Your progress stays.','Desligar {0}? Você não vai mais entrar com ele. O seu progresso fica.','¿Desvincular {0}? Ya no entrarás con él. Tu progreso se queda.','Dissocier {0} ? Tu ne te connecteras plus avec. Ta progression reste.');
+add('wayGone','{0} is unlinked.','{0} foi desligado.','{0} está desvinculado.','{0} est dissocié.');
 add('ac_identity_already_exists','That one already belongs to another KOBS account.','Esse já pertence a outra conta KOBS.','Ese ya pertenece a otra cuenta KOBS.','Celui-ci appartient déjà à un autre compte KOBS.');
 add('ac_cancel','Nothing was changed.','Nada mudou.','No ha cambiado nada.','Rien n\'a changé.');
 add('acOff','Not signed in','Sem conta','Sin cuenta','Non connecté');
@@ -670,8 +673,13 @@ function acDraw(){const s=sess();$('homeAcc').hidden=$('endAcc').hidden=!!s||!SY
    same buttons add that way in; without one they log in. The browser leaves the page and comes back to the address below. */
 const WAYS={google:'Google',apple:'Apple'};let waysOn=null,waysAsk=null;
 function waysLoad(){if(waysOn||waysAsk||!SYNC)return;waysAsk=authCall('settings',null,null,'GET').then(j=>{waysOn=Object.keys(WAYS).filter(k=>j.external&&j.external[k]===true);acDraw()}).catch(()=>{}).finally(()=>{waysAsk=null})}
-function waysDraw(form){const s=sess(),by=s&&s.by||[],see=k=>!!waysOn&&waysOn.includes(k)&&(s?!by.includes(k):form);let n=0;for(const[k,id]of[['google','wayGoogle'],['apple','wayApple']]){const b=$(id),on=see(k);b.hidden=!on;if(on)n++;b.querySelector('span').textContent=T(s?'wayLink':'wayIn',WAYS[k])}$('acWays').hidden=!n;$('wayOr').hidden=!!s;$('acLinks').textContent=s&&by.length?T('acAs')+': '+by.map(k=>k==='email'?T('acEmail'):WAYS[k]||k).join(', '):''}
+function waysDraw(form){const s=sess(),by=s&&s.by||[];for(const[k,id]of[['google','unGoogle'],['apple','unApple']]){const b=$(id);b.hidden=!(by.includes(k)&&by.length>1);b.querySelector('span').textContent=T('wayOff',WAYS[k])}const see=k=>!!waysOn&&waysOn.includes(k)&&(s?!by.includes(k):form);let n=0;for(const[k,id]of[['google','wayGoogle'],['apple','wayApple']]){const b=$(id),on=see(k);b.hidden=!on;if(on)n++;b.querySelector('span').textContent=T(s?'wayLink':'wayIn',WAYS[k])}$('acWays').hidden=!n;$('wayOr').hidden=!!s;$('acLinks').textContent=s&&by.length?T('acAs')+': '+by.map(k=>k==='email'?T('acEmail'):WAYS[k]||k).join(', '):''}
 async function wayGo(k){acSay=T('acWait');acDraw();const q='provider='+k+'&redirect_to='+encodeURIComponent(location.origin+'/');try{let to=AUTH_URL+'authorize?'+q;const s=sess();if(s){const t=await bearer();if(!t)throw new Error('net');const j=await authCall('user/identities/authorize?'+q+'&skip_http_redirect=true',null,t,'GET');to=String(j.url||'');if(!/^https:\/\//.test(to))throw new Error('net')}put('orbs_way',JSON.stringify({k,link:s?s.uid:'',at:Date.now()}));location.assign(to)}catch(e){acSay=acWord(e);acDraw()}}
+/* Takes Google or Apple off the account. The server refuses to remove the last way in. */
+let wayBusy=false;
+async function wayDrop(k){if(wayBusy||!confirm(T('wayOffSure',WAYS[k])))return;wayBusy=true;acSay=T('acWait');acDraw();try{const tk=await bearer();if(!tk)throw new Error('net');const u=await authCall('user',null,tk,'GET'),all=u.identities||[],id=all.find(i=>i.provider===k);if(id){if(all.length<2)throw new Error('net');await authCall('user/identities/'+encodeURIComponent(id.identity_id),null,tk,'DELETE')}
+ const s=sess();if(s)put('orbs_session',JSON.stringify({...s,by:(s.by||[]).filter(x=>x!==k)}));acSay=T('wayGone',WAYS[k]);await bearer(true).catch(()=>{})}catch(e){acSay=acWord(e)}wayBusy=false;acDraw()}
+$('unGoogle').onclick=()=>wayDrop('google');$('unApple').onclick=()=>wayDrop('apple');
 $('wayGoogle').onclick=()=>wayGo('google');$('wayApple').onclick=()=>wayGo('apple');
 const acWord=e=>T(L.en['ac_'+e.message]?'ac_'+e.message:'ac_net');
 $('acForm').onsubmit=async e=>{e.preventDefault();const b=$('acGo');if(b.disabled)return;const mail=$('acEmail').value.trim(),pw=$('acPass').value,m=reset?'new':acMode,home='redirect_to='+encodeURIComponent(location.origin+'/');if(m!=='new'&&!/^\S+@\S+\.\S+$/.test(mail)){acSay=T('ac_bad_email');acDraw();return}if(m!=='forgot'&&pw.length<8){acSay=T(m==='login'?'ac_invalid_credentials':'ac_weak_password');acDraw();return}
