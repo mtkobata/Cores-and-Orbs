@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.9.0 — Google on our own address
+- Google sign-in comes straight back to orbs.kobs.uk, so Google's screen names our address instead of the database's.
+
 ## 4.8.0 — Unlink
 - The account screen can unlink Google or Apple, as long as another way to log in is left.
 
