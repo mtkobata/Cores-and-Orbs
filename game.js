@@ -118,7 +118,7 @@ let noiseBuf=null;function noise(d,v,cut=1200,delay=0){if(!noiseBuf){noiseBuf=ac
 const lastPlay={};
 /* Music: one player for the menu, the flight and the boss, with a volume of its own. A phone only lets sound start
    from a tap, so it wakes on the first one. */
-const TUNES={menu:'/music/menu.mp3',stage:'/music/stage.mp3',boss:'/music/boss.mp3'},vol=(k,d)=>{const v=parseFloat(get(k));return v>=0&&v<=1?v:d};
+const TUNES={menu:'/music/swamp-walk.mp3',stage:'/music/get-the-orb.mp3',boss:'/music/smally.mp3'},vol=(k,d)=>{const v=parseFloat(get(k));return v>=0&&v<=1?v:d};
 let musicVol=vol('orbs_vol_music',.7),sfxVol=vol('orbs_vol_sfx',1),deck=null,deckGain=null,tune='',sfxGain=null;
 const out=()=>{if(!sfxGain){sfxGain=ac.createGain();sfxGain.connect(ac.destination)}sfxGain.gain.value=sfxVol;return sfxGain};
 function deckStart(){if(deck||!sound||!musicVol)return;wake();deck=$('music');if(ac)try{deckGain=ac.createGain();deckGain.gain.value=0;ac.createMediaElementSource(deck).connect(deckGain);deckGain.connect(ac.destination)}catch(e){deckGain=null}musicTick()}
