@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.10.0 — Music
+- Music by KOB+: one track for the menus, one for flights and one for bosses.
+- Settings has separate volumes for music and effects. Sound still turns everything off.
+- Recorded effects (Black Octopus Sound) for coins, boss warning, boss explosion and stage clear.
+
 ## 4.7.0 — Google and Apple
 - Settings shows which email the game is linked to, and the account screen shows every way to log in.
 - Log in with Google or Apple, or add them to an existing account. Each button appears by itself once that provider is switched on in Supabase.
